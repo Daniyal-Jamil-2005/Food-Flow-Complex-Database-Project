@@ -1,0 +1,13 @@
+BEGIN
+ value 
+-------
+     0
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+UPDATE 1
+COMMIT

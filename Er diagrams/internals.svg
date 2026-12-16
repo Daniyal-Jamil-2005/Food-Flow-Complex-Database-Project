@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1070pt" height="1430pt" viewBox="0.00 0.00 1070.00 1430.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 1401)">
+<title>I</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-1401 1041.56,-1401 1041.56,28.8 -28.8,28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="506.38" y="-1350.2" font-family="Helvetica,sans-Serif" font-size="20.00">Figure 4 — Internal DBMS components FoodFlow relies on (PostgreSQL/Citus node and MongoDB node)</text>
+<g id="clust1" class="cluster">
+<title>cluster_pg</title>
+<path fill="#f7fafd" stroke="#2b5c8a" d="M202,-8C202,-8 965,-8 965,-8 971,-8 977,-14 977,-20 977,-20 977,-839.8 977,-839.8 977,-845.8 971,-851.8 965,-851.8 965,-851.8 202,-851.8 202,-851.8 196,-851.8 190,-845.8 190,-839.8 190,-839.8 190,-20 190,-20 190,-14 196,-8 202,-8"/>
+<text xml:space="preserve" text-anchor="start" x="329.3" y="-830.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#2b5c8a">PostgreSQL + Citus extension  (ff_core / ff_dist node)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_qp</title>
+<path fill="#e3f2fd" stroke="#1565c0" d="M283,-401C283,-401 445,-401 445,-401 451,-401 457,-407 457,-413 457,-413 457,-799.8 457,-799.8 457,-805.8 451,-811.8 445,-811.8 445,-811.8 283,-811.8 283,-811.8 277,-811.8 271,-805.8 271,-799.8 271,-799.8 271,-413 271,-413 271,-407 277,-401 283,-401"/>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-789.8" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#2b5c8a">① Query processor</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_tm</title>
+<path fill="#e8f5e9" stroke="#2e7d32" d="M309,-265.8C309,-265.8 938,-265.8 938,-265.8 944,-265.8 950,-271.8 950,-277.8 950,-277.8 950,-349.4 950,-349.4 950,-355.4 944,-361.4 938,-361.4 938,-361.4 309,-361.4 309,-361.4 303,-361.4 297,-355.4 297,-349.4 297,-349.4 297,-277.8 297,-277.8 297,-271.8 303,-265.8 309,-265.8"/>
+<text xml:space="preserve" text-anchor="middle" x="623.5" y="-339.4" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#2b5c8a">② Transaction manager</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_bm</title>
+<path fill="#fff3e0" stroke="#e65100" d="M416,-151.2C416,-151.2 796,-151.2 796,-151.2 802,-151.2 808,-157.2 808,-163.2 808,-163.2 808,-234.8 808,-234.8 808,-240.8 802,-246.8 796,-246.8 796,-246.8 416,-246.8 416,-246.8 410,-246.8 404,-240.8 404,-234.8 404,-234.8 404,-163.2 404,-163.2 404,-157.2 410,-151.2 416,-151.2"/>
+<text xml:space="preserve" text-anchor="middle" x="606" y="-224.8" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#2b5c8a">③ Buffer manager</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_sm</title>
+<path fill="#f3e5f5" stroke="#6a1b9a" d="M362,-16C362,-16 957,-16 957,-16 963,-16 969,-22 969,-28 969,-28 969,-99.6 969,-99.6 969,-105.6 963,-111.6 957,-111.6 957,-111.6 362,-111.6 362,-111.6 356,-111.6 350,-105.6 350,-99.6 350,-99.6 350,-28 350,-28 350,-22 356,-16 362,-16"/>
+<text xml:space="preserve" text-anchor="middle" x="659.5" y="-89.6" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#2b5c8a">④ Storage manager (disk)</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_mg</title>
+<path fill="#f1f8e9" stroke="#4e6e2e" d="M20,-974.2C20,-974.2 367,-974.2 367,-974.2 373,-974.2 379,-980.2 379,-986.2 379,-986.2 379,-1265.2 379,-1265.2 379,-1271.2 373,-1277.2 367,-1277.2 367,-1277.2 20,-1277.2 20,-1277.2 14,-1277.2 8,-1271.2 8,-1265.2 8,-1265.2 8,-986.2 8,-986.2 8,-980.2 14,-974.2 20,-974.2"/>
+<text xml:space="preserve" text-anchor="start" x="63.5" y="-1256.2" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#4e6e2e">MongoDB  (ff_events node)</text>
+</g>
+<!-- app -->
+<g id="node1" class="node">
+<title>app</title>
+<path fill="#eceff1" stroke="#555555" d="M447.29,-1340.2C447.29,-1340.2 284.71,-1340.2 284.71,-1340.2 278.71,-1340.2 272.71,-1334.2 272.71,-1328.2 272.71,-1328.2 272.71,-1316.2 272.71,-1316.2 272.71,-1310.2 278.71,-1304.2 284.71,-1304.2 284.71,-1304.2 447.29,-1304.2 447.29,-1304.2 453.29,-1304.2 459.29,-1310.2 459.29,-1316.2 459.29,-1316.2 459.29,-1328.2 459.29,-1328.2 459.29,-1334.2 453.29,-1340.2 447.29,-1340.2"/>
+<text xml:space="preserve" text-anchor="middle" x="366" y="-1325.5" font-family="Helvetica,sans-Serif" font-size="11.00">FoodFlow application / API  (client)</text>
+<text xml:space="preserve" text-anchor="middle" x="366" y="-1312.3" font-family="Helvetica,sans-Serif" font-size="11.00">SQL over libpq  ·  MongoDB driver</text>
+</g>
+<!-- parser -->
+<g id="node2" class="node">
+<title>parser</title>
+<path fill="white" stroke="#555555" d="M419.46,-771.8C419.46,-771.8 308.54,-771.8 308.54,-771.8 302.54,-771.8 296.54,-765.8 296.54,-759.8 296.54,-759.8 296.54,-747.8 296.54,-747.8 296.54,-741.8 302.54,-735.8 308.54,-735.8 308.54,-735.8 419.46,-735.8 419.46,-735.8 425.46,-735.8 431.46,-741.8 431.46,-747.8 431.46,-747.8 431.46,-759.8 431.46,-759.8 431.46,-765.8 425.46,-771.8 419.46,-771.8"/>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-757.1" font-family="Helvetica,sans-Serif" font-size="11.00">Parser</text>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-743.9" font-family="Helvetica,sans-Serif" font-size="11.00">(syntax + catalog check)</text>
+</g>
+<!-- app&#45;&gt;parser -->
+<g id="edge17" class="edge">
+<title>app-&gt;parser</title>
+<path fill="none" stroke="#444444" d="M384.94,-1303.83C403.17,-1285.12 428,-1253.53 428,-1220.2 428,-1220.2 428,-1220.2 428,-916.4 428,-883.89 416.67,-850.13 403.54,-821.92"/>
+<polygon fill="#444444" stroke="#444444" points="406.81,-820.64 399.3,-813.16 400.5,-823.68 406.81,-820.64"/>
+</g>
+<!-- mq -->
+<g id="node18" class="node">
+<title>mq</title>
+<path fill="white" stroke="#555555" d="M358.74,-1237.2C358.74,-1237.2 213.26,-1237.2 213.26,-1237.2 207.26,-1237.2 201.26,-1231.2 201.26,-1225.2 201.26,-1225.2 201.26,-1213.2 201.26,-1213.2 201.26,-1207.2 207.26,-1201.2 213.26,-1201.2 213.26,-1201.2 358.74,-1201.2 358.74,-1201.2 364.74,-1201.2 370.74,-1207.2 370.74,-1213.2 370.74,-1213.2 370.74,-1225.2 370.74,-1225.2 370.74,-1231.2 364.74,-1237.2 358.74,-1237.2"/>
+<text xml:space="preserve" text-anchor="middle" x="286" y="-1222.5" font-family="Helvetica,sans-Serif" font-size="11.00">Query engine</text>
+<text xml:space="preserve" text-anchor="middle" x="286" y="-1209.3" font-family="Helvetica,sans-Serif" font-size="11.00">(query planner, index selection)</text>
+</g>
+<!-- app&#45;&gt;mq -->
+<g id="edge18" class="edge">
+<title>app-&gt;mq</title>
+<path fill="none" stroke="#444444" d="M352.43,-1304.07C339.9,-1288.25 321.11,-1264.53 306.71,-1246.35"/>
+<polygon fill="#444444" stroke="#444444" points="309.53,-1244.27 300.58,-1238.6 304.04,-1248.62 309.53,-1244.27"/>
+</g>
+<!-- rewriter -->
+<g id="node3" class="node">
+<title>rewriter</title>
+<path fill="white" stroke="#555555" d="M392.39,-698.8C392.39,-698.8 335.61,-698.8 335.61,-698.8 329.61,-698.8 323.61,-692.8 323.61,-686.8 323.61,-686.8 323.61,-674.8 323.61,-674.8 323.61,-668.8 329.61,-662.8 335.61,-662.8 335.61,-662.8 392.39,-662.8 392.39,-662.8 398.39,-662.8 404.39,-668.8 404.39,-674.8 404.39,-674.8 404.39,-686.8 404.39,-686.8 404.39,-692.8 398.39,-698.8 392.39,-698.8"/>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-684.1" font-family="Helvetica,sans-Serif" font-size="11.00">Rewriter</text>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-670.9" font-family="Helvetica,sans-Serif" font-size="11.00">(views, rules)</text>
+</g>
+<!-- parser&#45;&gt;rewriter -->
+<g id="edge1" class="edge">
+<title>parser-&gt;rewriter</title>
+<path fill="none" stroke="#444444" d="M364,-735.61C364,-728.03 364,-718.9 364,-710.34"/>
+<polygon fill="#444444" stroke="#444444" points="367.5,-710.34 364,-700.34 360.5,-710.34 367.5,-710.34"/>
+</g>
+<!-- planner -->
+<g id="node4" class="node">
+<title>planner</title>
+<path fill="white" stroke="#555555" d="M434.59,-625.8C434.59,-625.8 293.41,-625.8 293.41,-625.8 287.41,-625.8 281.41,-619.8 281.41,-613.8 281.41,-613.8 281.41,-590.2 281.41,-590.2 281.41,-584.2 287.41,-578.2 293.41,-578.2 293.41,-578.2 434.59,-578.2 434.59,-578.2 440.59,-578.2 446.59,-584.2 446.59,-590.2 446.59,-590.2 446.59,-613.8 446.59,-613.8 446.59,-619.8 440.59,-625.8 434.59,-625.8"/>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-611.9" font-family="Helvetica,sans-Serif" font-size="11.00">Planner / optimizer</text>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-598.7" font-family="Helvetica,sans-Serif" font-size="11.00">cost-based; picks index scans,</text>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-585.5" font-family="Helvetica,sans-Serif" font-size="11.00">join order</text>
+</g>
+<!-- rewriter&#45;&gt;planner -->
+<g id="edge2" class="edge">
+<title>rewriter-&gt;planner</title>
+<path fill="none" stroke="#444444" d="M364,-662.37C364,-655.01 364,-646.16 364,-637.57"/>
+<polygon fill="#444444" stroke="#444444" points="367.5,-637.7 364,-627.7 360.5,-637.7 367.5,-637.7"/>
+</g>
+<!-- citus -->
+<g id="node5" class="node">
+<title>citus</title>
+<path fill="#fff8e1" stroke="#555555" d="M430.37,-541.2C430.37,-541.2 291.63,-541.2 291.63,-541.2 285.63,-541.2 279.63,-535.2 279.63,-529.2 279.63,-529.2 279.63,-505.6 279.63,-505.6 279.63,-499.6 285.63,-493.6 291.63,-493.6 291.63,-493.6 430.37,-493.6 430.37,-493.6 436.37,-493.6 442.37,-499.6 442.37,-505.6 442.37,-505.6 442.37,-529.2 442.37,-529.2 442.37,-535.2 436.37,-541.2 430.37,-541.2"/>
+<text xml:space="preserve" text-anchor="middle" x="361" y="-527.3" font-family="Helvetica,sans-Serif" font-size="11.00">Citus distributed planner</text>
+<text xml:space="preserve" text-anchor="middle" x="361" y="-514.1" font-family="Helvetica,sans-Serif" font-size="11.00">routes by city_id → one shard;</text>
+<text xml:space="preserve" text-anchor="middle" x="361" y="-500.9" font-family="Helvetica,sans-Serif" font-size="11.00">pushes down colocated joins</text>
+</g>
+<!-- planner&#45;&gt;citus -->
+<g id="edge3" class="edge">
+<title>planner-&gt;citus</title>
+<path fill="none" stroke="#444444" d="M363.16,-577.99C362.88,-570.27 362.56,-561.48 362.26,-553.06"/>
+<polygon fill="#444444" stroke="#444444" points="365.76,-552.95 361.9,-543.08 358.76,-553.2 365.76,-552.95"/>
+</g>
+<!-- cat -->
+<g id="node17" class="node">
+<title>cat</title>
+<path fill="white" stroke="#555555" d="M948.52,-71.6C948.52,-71.6 857.48,-71.6 857.48,-71.6 851.48,-71.6 845.48,-65.6 845.48,-59.6 845.48,-59.6 845.48,-36 845.48,-36 845.48,-30 851.48,-24 857.48,-24 857.48,-24 948.52,-24 948.52,-24 954.52,-24 960.52,-30 960.52,-36 960.52,-36 960.52,-59.6 960.52,-59.6 960.52,-65.6 954.52,-71.6 948.52,-71.6"/>
+<text xml:space="preserve" text-anchor="middle" x="903" y="-57.7" font-family="Helvetica,sans-Serif" font-size="11.00">System catalog</text>
+<text xml:space="preserve" text-anchor="middle" x="903" y="-44.5" font-family="Helvetica,sans-Serif" font-size="11.00">+ Citus metadata</text>
+<text xml:space="preserve" text-anchor="middle" x="903" y="-31.3" font-family="Helvetica,sans-Serif" font-size="11.00">(shard → node map)</text>
+</g>
+<!-- planner&#45;&gt;cat -->
+<g id="edge11" class="edge">
+<title>planner-&gt;cat</title>
+<path fill="none" stroke="#444444" stroke-dasharray="5,2" d="M447,-595.38C580.8,-581.34 840.81,-532.29 956,-361.4 1014.9,-274.03 956.08,-142.53 922.66,-81.76"/>
+<polygon fill="#444444" stroke="#444444" points="925.83,-80.26 917.88,-73.26 919.73,-83.69 925.83,-80.26"/>
+<text xml:space="preserve" text-anchor="middle" x="981.49" y="-382.9" font-family="Helvetica,sans-Serif" font-size="9.00">statistics,</text>
+<text xml:space="preserve" text-anchor="middle" x="981.49" y="-372.1" font-family="Helvetica,sans-Serif" font-size="9.00">shard metadata</text>
+</g>
+<!-- executor -->
+<g id="node6" class="node">
+<title>executor</title>
+<path fill="white" stroke="#555555" d="M416.05,-456.6C416.05,-456.6 295.95,-456.6 295.95,-456.6 289.95,-456.6 283.95,-450.6 283.95,-444.6 283.95,-444.6 283.95,-421 283.95,-421 283.95,-415 289.95,-409 295.95,-409 295.95,-409 416.05,-409 416.05,-409 422.05,-409 428.05,-415 428.05,-421 428.05,-421 428.05,-444.6 428.05,-444.6 428.05,-450.6 422.05,-456.6 416.05,-456.6"/>
+<text xml:space="preserve" text-anchor="middle" x="356" y="-442.7" font-family="Helvetica,sans-Serif" font-size="11.00">Executor</text>
+<text xml:space="preserve" text-anchor="middle" x="356" y="-429.5" font-family="Helvetica,sans-Serif" font-size="11.00">(+ Citus adaptive executor</text>
+<text xml:space="preserve" text-anchor="middle" x="356" y="-416.3" font-family="Helvetica,sans-Serif" font-size="11.00">for remote shard tasks)</text>
+</g>
+<!-- citus&#45;&gt;executor -->
+<g id="edge4" class="edge">
+<title>citus-&gt;executor</title>
+<path fill="none" stroke="#444444" d="M359.61,-493.39C359.13,-485.58 358.6,-476.68 358.08,-468.17"/>
+<polygon fill="#444444" stroke="#444444" points="361.59,-468.25 357.49,-458.48 354.6,-468.68 361.59,-468.25"/>
+</g>
+<!-- mvcc -->
+<g id="node7" class="node">
+<title>mvcc</title>
+<path fill="white" stroke="#555555" d="M394.79,-315.6C394.79,-315.6 317.21,-315.6 317.21,-315.6 311.21,-315.6 305.21,-309.6 305.21,-303.6 305.21,-303.6 305.21,-291.6 305.21,-291.6 305.21,-285.6 311.21,-279.6 317.21,-279.6 317.21,-279.6 394.79,-279.6 394.79,-279.6 400.79,-279.6 406.79,-285.6 406.79,-291.6 406.79,-291.6 406.79,-303.6 406.79,-303.6 406.79,-309.6 400.79,-315.6 394.79,-315.6"/>
+<text xml:space="preserve" text-anchor="middle" x="356" y="-300.9" font-family="Helvetica,sans-Serif" font-size="11.00">MVCC snapshots</text>
+<text xml:space="preserve" text-anchor="middle" x="356" y="-287.7" font-family="Helvetica,sans-Serif" font-size="11.00">(isolation levels)</text>
+</g>
+<!-- executor&#45;&gt;mvcc -->
+<g id="edge5" class="edge">
+<title>executor-&gt;mvcc</title>
+<path fill="none" stroke="#444444" d="M356,-408.6C356,-398.41 356,-385.83 356,-372.85"/>
+<polygon fill="#444444" stroke="#444444" points="359.5,-372.91 356,-362.91 352.5,-372.91 359.5,-372.91"/>
+<text xml:space="preserve" text-anchor="middle" x="385.26" y="-377.5" font-family="Helvetica,sans-Serif" font-size="9.00">begin / commit</text>
+</g>
+<!-- sb -->
+<g id="node11" class="node">
+<title>sb</title>
+<path fill="white" stroke="#555555" d="M556.32,-206.8C556.32,-206.8 423.68,-206.8 423.68,-206.8 417.68,-206.8 411.68,-200.8 411.68,-194.8 411.68,-194.8 411.68,-171.2 411.68,-171.2 411.68,-165.2 417.68,-159.2 423.68,-159.2 423.68,-159.2 556.32,-159.2 556.32,-159.2 562.32,-159.2 568.32,-165.2 568.32,-171.2 568.32,-171.2 568.32,-194.8 568.32,-194.8 568.32,-200.8 562.32,-206.8 556.32,-206.8"/>
+<text xml:space="preserve" text-anchor="middle" x="490" y="-192.9" font-family="Helvetica,sans-Serif" font-size="11.00">shared_buffers (8 KB pages)</text>
+<text xml:space="preserve" text-anchor="middle" x="490" y="-179.7" font-family="Helvetica,sans-Serif" font-size="11.00">clock-sweep replacement,</text>
+<text xml:space="preserve" text-anchor="middle" x="490" y="-166.5" font-family="Helvetica,sans-Serif" font-size="11.00">dirty-page tracking</text>
+</g>
+<!-- executor&#45;&gt;sb -->
+<g id="edge6" class="edge">
+<title>executor-&gt;sb</title>
+<path fill="none" stroke="#444444" d="M288.26,-408.5C267.07,-397.65 246.07,-382.37 233.96,-361.4 212.71,-324.61 208.9,-300.11 233.96,-265.8 271.69,-214.13 342.45,-194.34 400.04,-187.11"/>
+<polygon fill="#444444" stroke="#444444" points="392.77,-191.14 402.49,-186.93 392.26,-184.16 392.77,-191.14"/>
+<text xml:space="preserve" text-anchor="middle" x="262.48" y="-294.9" font-family="Helvetica,sans-Serif" font-size="9.00">page requests</text>
+</g>
+<!-- locks -->
+<g id="node8" class="node">
+<title>locks</title>
+<path fill="white" stroke="#555555" d="M616.46,-321.4C616.46,-321.4 443.54,-321.4 443.54,-321.4 437.54,-321.4 431.54,-315.4 431.54,-309.4 431.54,-309.4 431.54,-285.8 431.54,-285.8 431.54,-279.8 437.54,-273.8 443.54,-273.8 443.54,-273.8 616.46,-273.8 616.46,-273.8 622.46,-273.8 628.46,-279.8 628.46,-285.8 628.46,-285.8 628.46,-309.4 628.46,-309.4 628.46,-315.4 622.46,-321.4 616.46,-321.4"/>
+<text xml:space="preserve" text-anchor="middle" x="530" y="-307.5" font-family="Helvetica,sans-Serif" font-size="11.00">Lock manager</text>
+<text xml:space="preserve" text-anchor="middle" x="530" y="-294.3" font-family="Helvetica,sans-Serif" font-size="11.00">row locks: SELECT … FOR UPDATE</text>
+<text xml:space="preserve" text-anchor="middle" x="530" y="-281.1" font-family="Helvetica,sans-Serif" font-size="11.00">on stock / voucher counter</text>
+</g>
+<!-- locks&#45;&gt;sb -->
+<!-- twopc -->
+<g id="node9" class="node">
+<title>twopc</title>
+<path fill="#fff8e1" stroke="#555555" d="M782.04,-315.6C782.04,-315.6 665.96,-315.6 665.96,-315.6 659.96,-315.6 653.96,-309.6 653.96,-303.6 653.96,-303.6 653.96,-291.6 653.96,-291.6 653.96,-285.6 659.96,-279.6 665.96,-279.6 665.96,-279.6 782.04,-279.6 782.04,-279.6 788.04,-279.6 794.04,-285.6 794.04,-291.6 794.04,-291.6 794.04,-303.6 794.04,-303.6 794.04,-309.6 788.04,-315.6 782.04,-315.6"/>
+<text xml:space="preserve" text-anchor="middle" x="724" y="-300.9" font-family="Helvetica,sans-Serif" font-size="11.00">Citus 2PC</text>
+<text xml:space="preserve" text-anchor="middle" x="724" y="-287.7" font-family="Helvetica,sans-Serif" font-size="11.00">(only for multi-shard txns)</text>
+</g>
+<!-- rec -->
+<g id="node10" class="node">
+<title>rec</title>
+<path fill="white" stroke="#555555" d="M930.49,-321.4C930.49,-321.4 831.51,-321.4 831.51,-321.4 825.51,-321.4 819.51,-315.4 819.51,-309.4 819.51,-309.4 819.51,-285.8 819.51,-285.8 819.51,-279.8 825.51,-273.8 831.51,-273.8 831.51,-273.8 930.49,-273.8 930.49,-273.8 936.49,-273.8 942.49,-279.8 942.49,-285.8 942.49,-285.8 942.49,-309.4 942.49,-309.4 942.49,-315.4 936.49,-321.4 930.49,-321.4"/>
+<text xml:space="preserve" text-anchor="middle" x="881" y="-307.5" font-family="Helvetica,sans-Serif" font-size="11.00">Recovery manager</text>
+<text xml:space="preserve" text-anchor="middle" x="881" y="-294.3" font-family="Helvetica,sans-Serif" font-size="11.00">WAL redo after crash,</text>
+<text xml:space="preserve" text-anchor="middle" x="881" y="-281.1" font-family="Helvetica,sans-Serif" font-size="11.00">checkpoints</text>
+</g>
+<!-- wal -->
+<g id="node16" class="node">
+<title>wal</title>
+<path fill="white" stroke="#555555" d="M808.06,-65.8C808.06,-65.8 647.94,-65.8 647.94,-65.8 641.94,-65.8 635.94,-59.8 635.94,-53.8 635.94,-53.8 635.94,-41.8 635.94,-41.8 635.94,-35.8 641.94,-29.8 647.94,-29.8 647.94,-29.8 808.06,-29.8 808.06,-29.8 814.06,-29.8 820.06,-35.8 820.06,-41.8 820.06,-41.8 820.06,-53.8 820.06,-53.8 820.06,-59.8 814.06,-65.8 808.06,-65.8"/>
+<text xml:space="preserve" text-anchor="middle" x="728" y="-51.1" font-family="Helvetica,sans-Serif" font-size="11.00">WAL segments</text>
+<text xml:space="preserve" text-anchor="middle" x="728" y="-37.9" font-family="Helvetica,sans-Serif" font-size="11.00">(write-ahead log, fsync on commit)</text>
+</g>
+<!-- rec&#45;&gt;wal -->
+<g id="edge10" class="edge">
+<title>rec-&gt;wal</title>
+<path fill="none" stroke="#444444" stroke-dasharray="5,2" d="M872.56,-273.46C861.3,-243.93 839.75,-191.81 814,-151.2 796.13,-123.02 771.22,-94.21 752.8,-74.35"/>
+<polygon fill="#444444" stroke="#444444" points="755.53,-72.15 746.13,-67.26 750.43,-76.94 755.53,-72.15"/>
+<text xml:space="preserve" text-anchor="middle" x="874.05" y="-180.3" font-family="Helvetica,sans-Serif" font-size="9.00">replay</text>
+</g>
+<!-- heap -->
+<g id="node14" class="node">
+<title>heap</title>
+<path fill="white" stroke="#555555" d="M426.1,-65.8C426.1,-65.8 369.9,-65.8 369.9,-65.8 363.9,-65.8 357.9,-59.8 357.9,-53.8 357.9,-53.8 357.9,-41.8 357.9,-41.8 357.9,-35.8 363.9,-29.8 369.9,-29.8 369.9,-29.8 426.1,-29.8 426.1,-29.8 432.1,-29.8 438.1,-35.8 438.1,-41.8 438.1,-41.8 438.1,-53.8 438.1,-53.8 438.1,-59.8 432.1,-65.8 426.1,-65.8"/>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-51.1" font-family="Helvetica,sans-Serif" font-size="11.00">Heap files</text>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-37.9" font-family="Helvetica,sans-Serif" font-size="11.00">(table pages)</text>
+</g>
+<!-- sb&#45;&gt;heap -->
+<g id="edge8" class="edge">
+<title>sb-&gt;heap</title>
+<path fill="none" stroke="#444444" d="M473.97,-158.8C466.51,-148 457.19,-134.49 447.65,-120.69"/>
+<polygon fill="#444444" stroke="#444444" points="450.8,-119.08 442.23,-112.84 445.04,-123.06 450.8,-119.08"/>
+<text xml:space="preserve" text-anchor="middle" x="496.02" y="-127.7" font-family="Helvetica,sans-Serif" font-size="9.00">read / flush pages</text>
+</g>
+<!-- walbuf -->
+<g id="node12" class="node">
+<title>walbuf</title>
+<path fill="white" stroke="#555555" d="M658.26,-201C658.26,-201 605.74,-201 605.74,-201 599.74,-201 593.74,-195 593.74,-189 593.74,-189 593.74,-177 593.74,-177 593.74,-171 599.74,-165 605.74,-165 605.74,-165 658.26,-165 658.26,-165 664.26,-165 670.26,-171 670.26,-177 670.26,-177 670.26,-189 670.26,-189 670.26,-195 664.26,-201 658.26,-201"/>
+<text xml:space="preserve" text-anchor="middle" x="632" y="-179.7" font-family="Helvetica,sans-Serif" font-size="11.00">WAL buffers</text>
+</g>
+<!-- walbuf&#45;&gt;wal -->
+<g id="edge9" class="edge">
+<title>walbuf-&gt;wal</title>
+<path fill="none" stroke="#444444" d="M644.55,-164.59C660.94,-141.85 689.78,-101.84 708.89,-75.32"/>
+<polygon fill="#444444" stroke="#444444" points="711.55,-77.6 714.56,-67.45 705.88,-73.51 711.55,-77.6"/>
+<text xml:space="preserve" text-anchor="middle" x="713.53" y="-133.1" font-family="Helvetica,sans-Serif" font-size="9.00">WAL first</text>
+<text xml:space="preserve" text-anchor="middle" x="713.53" y="-122.3" font-family="Helvetica,sans-Serif" font-size="9.00">(before data pages)</text>
+</g>
+<!-- bg -->
+<g id="node13" class="node">
+<title>bg</title>
+<path fill="white" stroke="#555555" d="M788.32,-201C788.32,-201 707.68,-201 707.68,-201 701.68,-201 695.68,-195 695.68,-189 695.68,-189 695.68,-177 695.68,-177 695.68,-171 701.68,-165 707.68,-165 707.68,-165 788.32,-165 788.32,-165 794.32,-165 800.32,-171 800.32,-177 800.32,-177 800.32,-189 800.32,-189 800.32,-195 794.32,-201 788.32,-201"/>
+<text xml:space="preserve" text-anchor="middle" x="748" y="-186.3" font-family="Helvetica,sans-Serif" font-size="11.00">Background writer</text>
+<text xml:space="preserve" text-anchor="middle" x="748" y="-173.1" font-family="Helvetica,sans-Serif" font-size="11.00">+ checkpointer</text>
+</g>
+<!-- idx -->
+<g id="node15" class="node">
+<title>idx</title>
+<path fill="white" stroke="#555555" d="M599.33,-71.6C599.33,-71.6 474.67,-71.6 474.67,-71.6 468.67,-71.6 462.67,-65.6 462.67,-59.6 462.67,-59.6 462.67,-36 462.67,-36 462.67,-30 468.67,-24 474.67,-24 474.67,-24 599.33,-24 599.33,-24 605.33,-24 611.33,-30 611.33,-36 611.33,-36 611.33,-59.6 611.33,-59.6 611.33,-65.6 605.33,-71.6 599.33,-71.6"/>
+<text xml:space="preserve" text-anchor="middle" x="537" y="-57.7" font-family="Helvetica,sans-Serif" font-size="11.00">B-tree indexes</text>
+<text xml:space="preserve" text-anchor="middle" x="537" y="-44.5" font-family="Helvetica,sans-Serif" font-size="11.00">(PK, UQ idempotency_key,</text>
+<text xml:space="preserve" text-anchor="middle" x="537" y="-31.3" font-family="Helvetica,sans-Serif" font-size="11.00">FK lookup indexes)</text>
+</g>
+<!-- wt -->
+<g id="node19" class="node">
+<title>wt</title>
+<path fill="white" stroke="#555555" d="M350.78,-1164.2C350.78,-1164.2 221.22,-1164.2 221.22,-1164.2 215.22,-1164.2 209.22,-1158.2 209.22,-1152.2 209.22,-1152.2 209.22,-1140.2 209.22,-1140.2 209.22,-1134.2 215.22,-1128.2 221.22,-1128.2 221.22,-1128.2 350.78,-1128.2 350.78,-1128.2 356.78,-1128.2 362.78,-1134.2 362.78,-1140.2 362.78,-1140.2 362.78,-1152.2 362.78,-1152.2 362.78,-1158.2 356.78,-1164.2 350.78,-1164.2"/>
+<text xml:space="preserve" text-anchor="middle" x="286" y="-1149.5" font-family="Helvetica,sans-Serif" font-size="11.00">WiredTiger storage engine</text>
+<text xml:space="preserve" text-anchor="middle" x="286" y="-1136.3" font-family="Helvetica,sans-Serif" font-size="11.00">document-level concurrency</text>
+</g>
+<!-- mq&#45;&gt;wt -->
+<g id="edge12" class="edge">
+<title>mq-&gt;wt</title>
+<path fill="none" stroke="#444444" d="M286,-1201.01C286,-1193.43 286,-1184.3 286,-1175.74"/>
+<polygon fill="#444444" stroke="#444444" points="289.5,-1175.74 286,-1165.74 282.5,-1175.74 289.5,-1175.74"/>
+</g>
+<!-- wcache -->
+<g id="node20" class="node">
+<title>wcache</title>
+<path fill="white" stroke="#555555" d="M193.1,-1091.2C193.1,-1091.2 114.9,-1091.2 114.9,-1091.2 108.9,-1091.2 102.9,-1085.2 102.9,-1079.2 102.9,-1079.2 102.9,-1067.2 102.9,-1067.2 102.9,-1061.2 108.9,-1055.2 114.9,-1055.2 114.9,-1055.2 193.1,-1055.2 193.1,-1055.2 199.1,-1055.2 205.1,-1061.2 205.1,-1067.2 205.1,-1067.2 205.1,-1079.2 205.1,-1079.2 205.1,-1085.2 199.1,-1091.2 193.1,-1091.2"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-1076.5" font-family="Helvetica,sans-Serif" font-size="11.00">WiredTiger cache</text>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-1063.3" font-family="Helvetica,sans-Serif" font-size="11.00">(buffer pool)</text>
+</g>
+<!-- wt&#45;&gt;wcache -->
+<g id="edge13" class="edge">
+<title>wt-&gt;wcache</title>
+<path fill="none" stroke="#444444" d="M253.71,-1127.83C236.45,-1118.55 214.99,-1107 196.4,-1097.01"/>
+<polygon fill="#444444" stroke="#444444" points="198.21,-1094.01 187.75,-1092.35 194.9,-1100.17 198.21,-1094.01"/>
+</g>
+<!-- wj -->
+<g id="node21" class="node">
+<title>wj</title>
+<path fill="white" stroke="#555555" d="M339.15,-1091.2C339.15,-1091.2 276.85,-1091.2 276.85,-1091.2 270.85,-1091.2 264.85,-1085.2 264.85,-1079.2 264.85,-1079.2 264.85,-1067.2 264.85,-1067.2 264.85,-1061.2 270.85,-1055.2 276.85,-1055.2 276.85,-1055.2 339.15,-1055.2 339.15,-1055.2 345.15,-1055.2 351.15,-1061.2 351.15,-1067.2 351.15,-1067.2 351.15,-1079.2 351.15,-1079.2 351.15,-1085.2 345.15,-1091.2 339.15,-1091.2"/>
+<text xml:space="preserve" text-anchor="middle" x="308" y="-1076.5" font-family="Helvetica,sans-Serif" font-size="11.00">Journal (WAL)</text>
+<text xml:space="preserve" text-anchor="middle" x="308" y="-1063.3" font-family="Helvetica,sans-Serif" font-size="11.00">+ oplog</text>
+</g>
+<!-- wt&#45;&gt;wj -->
+<g id="edge15" class="edge">
+<title>wt-&gt;wj</title>
+<path fill="none" stroke="#444444" d="M291.33,-1128.01C293.73,-1120.25 296.63,-1110.88 299.34,-1102.15"/>
+<polygon fill="#444444" stroke="#444444" points="302.66,-1103.26 302.28,-1092.67 295.97,-1101.19 302.66,-1103.26"/>
+</g>
+<!-- mfiles -->
+<g id="node23" class="node">
+<title>mfiles</title>
+<path fill="white" stroke="#555555" d="M233.99,-1018.2C233.99,-1018.2 28.01,-1018.2 28.01,-1018.2 22.01,-1018.2 16.01,-1012.2 16.01,-1006.2 16.01,-1006.2 16.01,-994.2 16.01,-994.2 16.01,-988.2 22.01,-982.2 28.01,-982.2 28.01,-982.2 233.99,-982.2 233.99,-982.2 239.99,-982.2 245.99,-988.2 245.99,-994.2 245.99,-994.2 245.99,-1006.2 245.99,-1006.2 245.99,-1012.2 239.99,-1018.2 233.99,-1018.2"/>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-1003.5" font-family="Helvetica,sans-Serif" font-size="11.00">Data files + B-tree indexes</text>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-990.3" font-family="Helvetica,sans-Serif" font-size="11.00">(deliveryId,eventTs), unique (deliveryId,seq)</text>
+</g>
+<!-- wcache&#45;&gt;mfiles -->
+<g id="edge14" class="edge">
+<title>wcache-&gt;mfiles</title>
+<path fill="none" stroke="#444444" d="M148.43,-1055.01C145.92,-1047.25 142.88,-1037.88 140.05,-1029.15"/>
+<polygon fill="#444444" stroke="#444444" points="143.39,-1028.1 136.98,-1019.67 136.74,-1030.26 143.39,-1028.1"/>
+</g>
+<!-- cs -->
+<g id="node22" class="node">
+<title>cs</title>
+<path fill="white" stroke="#555555" d="M359.18,-1018.2C359.18,-1018.2 282.82,-1018.2 282.82,-1018.2 276.82,-1018.2 270.82,-1012.2 270.82,-1006.2 270.82,-1006.2 270.82,-994.2 270.82,-994.2 270.82,-988.2 276.82,-982.2 282.82,-982.2 282.82,-982.2 359.18,-982.2 359.18,-982.2 365.18,-982.2 371.18,-988.2 371.18,-994.2 371.18,-994.2 371.18,-1006.2 371.18,-1006.2 371.18,-1012.2 365.18,-1018.2 359.18,-1018.2"/>
+<text xml:space="preserve" text-anchor="middle" x="321" y="-1003.5" font-family="Helvetica,sans-Serif" font-size="11.00">Change streams</text>
+<text xml:space="preserve" text-anchor="middle" x="321" y="-990.3" font-family="Helvetica,sans-Serif" font-size="11.00">(read from oplog)</text>
+</g>
+<!-- wj&#45;&gt;cs -->
+<g id="edge16" class="edge">
+<title>wj-&gt;cs</title>
+<path fill="none" stroke="#444444" d="M311.15,-1055.01C312.55,-1047.34 314.25,-1038.09 315.83,-1029.44"/>
+<polygon fill="#444444" stroke="#444444" points="319.25,-1030.18 317.61,-1019.72 312.37,-1028.92 319.25,-1030.18"/>
+</g>
+<!-- ing -->
+<g id="node24" class="node">
+<title>ing</title>
+<path fill="#eceff1" stroke="#555555" d="M376.87,-935.4C376.87,-935.4 227.13,-935.4 227.13,-935.4 221.13,-935.4 215.13,-929.4 215.13,-923.4 215.13,-923.4 215.13,-911.4 215.13,-911.4 215.13,-905.4 221.13,-899.4 227.13,-899.4 227.13,-899.4 376.87,-899.4 376.87,-899.4 382.87,-899.4 388.87,-905.4 388.87,-911.4 388.87,-911.4 388.87,-923.4 388.87,-923.4 388.87,-929.4 382.87,-935.4 376.87,-935.4"/>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-920.7" font-family="Helvetica,sans-Serif" font-size="11.00">Ingestor</text>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-907.5" font-family="Helvetica,sans-Serif" font-size="11.00">(resume token in ingestor_state)</text>
+</g>
+<!-- cs&#45;&gt;ing -->
+<g id="edge19" class="edge">
+<title>cs-&gt;ing</title>
+<path fill="none" stroke="#444444" d="M316.97,-982.06C314.57,-971.85 311.46,-958.63 308.7,-946.88"/>
+<polygon fill="#444444" stroke="#444444" points="312.13,-946.2 306.44,-937.26 305.32,-947.8 312.13,-946.2"/>
+<text xml:space="preserve" text-anchor="middle" x="342.9" y="-956.1" font-family="Helvetica,sans-Serif" font-size="9.00">tracking events</text>
+</g>
+<!-- ing&#45;&gt;parser -->
+<g id="edge20" class="edge">
+<title>ing-&gt;parser</title>
+<path fill="none" stroke="#444444" d="M298.53,-898.98C296.94,-887.62 296.11,-872.58 299.71,-859.8 303.36,-846.85 309.1,-833.92 315.68,-821.79"/>
+<polygon fill="#444444" stroke="#444444" points="318.72,-823.53 320.63,-813.11 312.64,-820.06 318.72,-823.53"/>
+<text xml:space="preserve" text-anchor="middle" x="354.35" y="-873.3" font-family="Helvetica,sans-Serif" font-size="9.00">UPDATE deliveries</text>
+<text xml:space="preserve" text-anchor="middle" x="354.35" y="-862.5" font-family="Helvetica,sans-Serif" font-size="9.00">WHERE status_rank &lt; new</text>
+</g>
+</g>
+</svg>

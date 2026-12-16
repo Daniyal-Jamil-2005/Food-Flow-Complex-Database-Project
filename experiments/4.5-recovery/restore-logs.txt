@@ -1,0 +1,25 @@
+pg-restore  | cp: cannot stat '/archive/00000002.history': No such file or directory
+pg-restore  | 2026-12-07 04:25:09.194 UTC [29] LOG:  starting backup recovery with redo LSN 0/35000028, checkpoint LSN 0/35000080, on timeline ID 1
+pg-restore  | 2026-12-07 04:25:09.218 UTC [29] LOG:  restored log file "000000010000000000000035" from archive
+pg-restore  | 2026-12-07 04:25:09.252 UTC [29] LOG:  starting point-in-time recovery to 2026-12-07 04:24:52.75452+00
+pg-restore  | 2026-12-07 04:25:09.269 UTC [29] LOG:  redo starts at 0/35000028
+pg-restore  | 2026-12-07 04:25:09.284 UTC [29] LOG:  restored log file "000000010000000000000036" from archive
+pg-restore  | 2026-12-07 04:25:09.328 UTC [29] LOG:  restored log file "000000010000000000000037" from archive
+pg-restore  | 2026-12-07 04:25:09.337 UTC [44] FATAL:  the database system is not yet accepting connections
+pg-restore  | 2026-12-07 04:25:09.337 UTC [44] DETAIL:  Consistent recovery state has not been yet reached.
+pg-restore  | 2026-12-07 04:25:09.374 UTC [29] LOG:  restored log file "000000010000000000000038" from archive
+pg-restore  | cp: cannot stat '/archive/000000010000000000000039': No such file or directory
+pg-restore  | 2026-12-07 04:25:09.554 UTC [29] LOG:  completed backup recovery with redo LSN 0/35000028 and end LSN 0/35000120
+pg-restore  | 2026-12-07 04:25:09.554 UTC [29] LOG:  consistent recovery state reached at 0/35000120
+pg-restore  | 2026-12-07 04:25:09.554 UTC [1] LOG:  database system is ready to accept read-only connections
+pg-restore  | 2026-12-07 04:25:09.555 UTC [29] LOG:  recovery stopping before commit of transaction 1036, time 2026-12-07 04:24:53.302395+00
+pg-restore  | 2026-12-07 04:25:09.555 UTC [29] LOG:  redo done at 0/38000028 system usage: CPU: user: 0.00 s, system: 0.01 s, elapsed: 0.28 s
+pg-restore  | 2026-12-07 04:25:09.555 UTC [29] LOG:  last completed transaction was at log time 2026-12-07 04:24:50.156582+00
+pg-restore  | 2026-12-07 04:25:09.571 UTC [29] LOG:  restored log file "000000010000000000000037" from archive
+pg-restore  | cp: cannot stat '/archive/00000002.history': No such file or directory
+pg-restore  | 2026-12-07 04:25:09.734 UTC [29] LOG:  selected new timeline ID: 2
+pg-restore  | cp: cannot stat '/archive/00000001.history': No such file or directory
+pg-restore  | 2026-12-07 04:25:09.806 UTC [29] LOG:  archive recovery complete
+pg-restore  | 2026-12-07 04:25:09.816 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+pg-restore  | 2026-12-07 04:25:09.918 UTC [27] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.018 s, sync=0.017 s, total=0.113 s; sync files=6, longest=0.010 s, average=0.003 s; distance=49152 kB, estimate=49152 kB; lsn=0/38000028, redo lsn=0/38000028
+pg-restore  | 2026-12-07 04:25:09.952 UTC [1] LOG:  database system is ready to accept connections

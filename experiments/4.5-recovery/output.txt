@@ -1,0 +1,8 @@
+Recovery target: 2026-12-07 04:24:52.75452+00
+Measured restore startup time: 6 seconds
+-[ RECORD 1 ]+--------------------------------
+id           | 1
+note         | included before recovery target
+committed_at | 2026-12-07 04:24:50.120706+00
+
+PASS: row 1 recovered, row 2 excluded at the requested target time

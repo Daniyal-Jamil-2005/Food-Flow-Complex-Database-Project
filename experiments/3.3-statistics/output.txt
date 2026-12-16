@@ -1,0 +1,51 @@
+ALTER TABLE
+ANALYZE
+DELETE 0
+INSERT 0 20000
+      state       | n_live_tup | n_mod_since_analyze 
+------------------+------------+---------------------
+ stale statistics |     170000 |               20000
+(1 row)
+
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3920.54..3920.55 rows=1 width=8) (actual time=43.800..43.810 rows=1 loops=1)
+   Buffers: shared hit=1810
+   ->  Seq Scan on orders  (cost=0.00..3920.54 rows=1 width=0) (actual time=32.382..41.975 rows=20000 loops=1)
+         Filter: (status = 'cancelled'::text)
+         Rows Removed by Filter: 150000
+         Buffers: shared hit=1810
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.266 ms
+ Execution Time: 44.185 ms
+(10 rows)
+
+ANALYZE
+       state        | n_live_tup | n_mod_since_analyze 
+--------------------+------------+---------------------
+ updated statistics |     170000 |                   0
+(1 row)
+
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3985.51..3985.52 rows=1 width=8) (actual time=81.613..81.614 rows=1 loops=1)
+   Buffers: shared hit=1810
+   ->  Seq Scan on orders  (cost=0.00..3935.00 rows=20202 width=0) (actual time=68.315..78.698 rows=20000 loops=1)
+         Filter: (status = 'cancelled'::text)
+         Rows Removed by Filter: 150000
+         Buffers: shared hit=1810
+ Planning:
+   Buffers: shared hit=28
+ Planning Time: 0.960 ms
+ Execution Time: 81.663 ms
+(10 rows)
+
+DELETE 20000
+ALTER TABLE
+ANALYZE
+ attname | n_distinct | most_common_vals 
+---------+------------+------------------
+ status  |          2 | {delivered,paid}
+(1 row)
+

@@ -1,0 +1,24 @@
+{
+  "requestedRatePerSecond": 150,
+  "requestedDurationSeconds": 30,
+  "attempted": 4500,
+  "succeeded": 1747,
+  "failed": 2753,
+  "actualThroughputPerSecond": 83.51637369500145,
+  "medianLatencyMs": 226.97069999999985,
+  "p95LatencyMs": 2215.9267000000036,
+  "maxLatencyMs": 7986.786500000002,
+  "elapsedSeconds": 53.8816498,
+  "errors": [
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed",
+    "fetch failed"
+  ]
+}

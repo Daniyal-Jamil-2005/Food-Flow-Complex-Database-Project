@@ -1,0 +1,141 @@
+{
+  "step": "browse_menu",
+  "item": {
+    "cityId": 1,
+    "itemId": "1",
+    "restaurantId": "1",
+    "name": "Iftar Deal 1",
+    "price": "1600.00",
+    "stockQty": 9998,
+    "isDeal": true
+  }
+}
+{
+  "step": "place_order_with_cross_node_voucher",
+  "order": {
+    "orderId": "1796617102382000",
+    "total": 1600,
+    "idempotentReplay": false
+  }
+}
+{
+  "step": "payment_retry",
+  "replay": {
+    "orderId": "1796617102382000",
+    "idempotentReplay": true
+  }
+}
+{
+  "step": "assign_rider",
+  "delivery": {
+    "deliveryId": "1796617102463003",
+    "riderId": "3",
+    "status": "assigned"
+  }
+}
+{
+  "step": "tracking_event",
+  "result": {
+    "inserted": true,
+    "eventId": "scenario-event-1796617102224",
+    "isLate": false
+  }
+}
+{
+  "step": "duplicate_event",
+  "result": {
+    "inserted": false,
+    "duplicate": true,
+    "eventId": "scenario-event-1796617102224"
+  }
+}
+{
+  "step": "late_event",
+  "result": {
+    "inserted": true,
+    "eventId": "scenario-late-1796617102224",
+    "isLate": true
+  }
+}
+{
+  "step": "status_after_late_and_duplicate",
+  "result": {
+    "cityId": 1,
+    "deliveryId": "1796617102463003",
+    "status": "en_route",
+    "statusRank": 2,
+    "statusTs": "2026-12-07T04:18:22.482Z"
+  }
+}
+{
+  "step": "review",
+  "result": {
+    "inserted": true,
+    "reviewId": "review-api-1796617102382000"
+  }
+}
+{
+  "step": "sales_report",
+  "result": [
+    {
+      "cityId": 1,
+      "restaurant": "Lahore Restaurant 5",
+      "orders": "3999",
+      "sales": "36026250.00"
+    },
+    {
+      "cityId": 1,
+      "restaurant": "Lahore Restaurant 6",
+      "orders": "3948",
+      "sales": "35353600.00"
+    },
+    {
+      "cityId": 2,
+      "restaurant": "Karachi Restaurant 601",
+      "orders": "4238",
+      "sales": "35268150.00"
+    },
+    {
+      "cityId": 1,
+      "restaurant": "Lahore Restaurant 3",
+      "orders": "4086",
+      "sales": "34203550.00"
+    },
+    {
+      "cityId": 2,
+      "restaurant": "Karachi Restaurant 602",
+      "orders": "4170",
+      "sales": "33588050.00"
+    },
+    {
+      "cityId": 1,
+      "restaurant": "Lahore Restaurant 2",
+      "orders": "3979",
+      "sales": "33209450.00"
+    },
+    {
+      "cityId": 2,
+      "restaurant": "Karachi Restaurant 604",
+      "orders": "4172",
+      "sales": "31378400.00"
+    },
+    {
+      "cityId": 1,
+      "restaurant": "Lahore Restaurant 4",
+      "orders": "3978",
+      "sales": "28576450.00"
+    },
+    {
+      "cityId": 2,
+      "restaurant": "Karachi Restaurant 605",
+      "orders": "4166",
+      "sales": "27535300.00"
+    },
+    {
+      "cityId": 2,
+      "restaurant": "Karachi Restaurant 603",
+      "orders": "4254",
+      "sales": "26902700.00"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1575pt" height="558pt" viewBox="0.00 0.00 1575.00 558.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 528.78)">
+<title>ER</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-528.78 1546.2,-528.78 1546.2,28.8 -28.8,28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="758.7" y="-477.98" font-family="Helvetica,sans-Serif" font-size="20.00">Figure 1 — FoodFlow ER diagram (ff_core, crow's-foot notation)</text>
+<!-- CITIES -->
+<g id="node1" class="node">
+<title>CITIES</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M170.06,-257.38C170.06,-257.38 64.46,-257.38 64.46,-257.38 58.46,-257.38 52.46,-251.38 52.46,-245.38 52.46,-245.38 52.46,-226.18 52.46,-226.18 52.46,-220.18 58.46,-214.18 64.46,-214.18 64.46,-214.18 170.06,-214.18 170.06,-214.18 176.06,-214.18 182.06,-220.18 182.06,-226.18 182.06,-226.18 182.06,-245.38 182.06,-245.38 182.06,-251.38 176.06,-257.38 170.06,-257.38"/>
+<text xml:space="preserve" text-anchor="middle" x="117.26" y="-231.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">CITIES</text>
+</g>
+<!-- RESTAURANTS -->
+<g id="node2" class="node">
+<title>RESTAURANTS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M506.47,-373.38C506.47,-373.38 400.87,-373.38 400.87,-373.38 394.87,-373.38 388.87,-367.38 388.87,-361.38 388.87,-361.38 388.87,-342.18 388.87,-342.18 388.87,-336.18 394.87,-330.18 400.87,-330.18 400.87,-330.18 506.47,-330.18 506.47,-330.18 512.47,-330.18 518.47,-336.18 518.47,-342.18 518.47,-342.18 518.47,-361.38 518.47,-361.38 518.47,-367.38 512.47,-373.38 506.47,-373.38"/>
+<text xml:space="preserve" text-anchor="middle" x="453.67" y="-347.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">RESTAURANTS</text>
+</g>
+<!-- CITIES&#45;&gt;RESTAURANTS -->
+<g id="edge1" class="edge">
+<title>CITIES-&gt;RESTAURANTS</title>
+<path fill="none" stroke="#333333" d="M186.37,-257.17C202.35,-262.75 219.19,-269.09 234.53,-275.78 261.32,-287.46 265.41,-295.87 292.53,-306.78 317.68,-316.9 345.93,-325.64 371.61,-332.67"/>
+<polygon fill="#333333" stroke="#333333" points="181.7,-260.32 184.65,-251.81 186.35,-252.4 183.4,-260.91 181.7,-260.32"/>
+<polyline fill="none" stroke="#333333" points="182.32,-255.77 186.57,-257.25"/>
+<polygon fill="#333333" stroke="#333333" points="379.46,-334.75 387.12,-340.97 384.13,-335.99 387.84,-336.97 387.84,-336.97 387.84,-336.97 384.13,-335.99 389.2,-333.14 379.46,-334.75"/>
+<ellipse fill="none" stroke="#333333" cx="374.32" cy="-333.39" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="311.7" y="-322.21" font-family="Helvetica,sans-Serif" font-size="10.00">contains</text>
+</g>
+<!-- CUSTOMERS -->
+<g id="node3" class="node">
+<title>CUSTOMERS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M506.47,-56.38C506.47,-56.38 400.87,-56.38 400.87,-56.38 394.87,-56.38 388.87,-50.38 388.87,-44.38 388.87,-44.38 388.87,-25.18 388.87,-25.18 388.87,-19.18 394.87,-13.18 400.87,-13.18 400.87,-13.18 506.47,-13.18 506.47,-13.18 512.47,-13.18 518.47,-19.18 518.47,-25.18 518.47,-25.18 518.47,-44.38 518.47,-44.38 518.47,-50.38 512.47,-56.38 506.47,-56.38"/>
+<text xml:space="preserve" text-anchor="middle" x="453.67" y="-30.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">CUSTOMERS</text>
+</g>
+<!-- CITIES&#45;&gt;CUSTOMERS -->
+<g id="edge2" class="edge">
+<title>CITIES-&gt;CUSTOMERS</title>
+<path fill="none" stroke="#333333" d="M158.86,-211.38C219.67,-174.83 334.38,-105.88 401.06,-65.8"/>
+<polygon fill="#333333" stroke="#333333" points="158.1,-217.09 153.46,-209.37 155,-208.44 159.64,-216.16 158.1,-217.09"/>
+<polyline fill="none" stroke="#333333" points="155.01,-213.69 158.86,-211.37"/>
+<polygon fill="#333333" stroke="#333333" points="408.12,-61.56 417.92,-60.39 412.26,-59.07 415.55,-57.09 415.55,-57.09 415.55,-57.09 412.26,-59.07 413.75,-53.45 408.12,-61.56"/>
+<ellipse fill="none" stroke="#333333" cx="403.56" cy="-64.3" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="311.7" y="-132.25" font-family="Helvetica,sans-Serif" font-size="10.00">registers</text>
+</g>
+<!-- DELIVERY_RIDERS -->
+<g id="node4" class="node">
+<title>DELIVERY_RIDERS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M698.19,-235.38C698.19,-235.38 588.47,-235.38 588.47,-235.38 582.47,-235.38 576.47,-229.38 576.47,-223.38 576.47,-223.38 576.47,-204.18 576.47,-204.18 576.47,-198.18 582.47,-192.18 588.47,-192.18 588.47,-192.18 698.19,-192.18 698.19,-192.18 704.19,-192.18 710.19,-198.18 710.19,-204.18 710.19,-204.18 710.19,-223.38 710.19,-223.38 710.19,-229.38 704.19,-235.38 698.19,-235.38"/>
+<text xml:space="preserve" text-anchor="middle" x="643.33" y="-209.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">DELIVERY_RIDERS</text>
+</g>
+<!-- CITIES&#45;&gt;DELIVERY_RIDERS -->
+<g id="edge3" class="edge">
+<title>CITIES-&gt;DELIVERY_RIDERS</title>
+<path fill="none" stroke="#333333" d="M186.98,-232.89C282.67,-228.88 455.86,-221.61 558.85,-217.28"/>
+<polygon fill="#333333" stroke="#333333" points="183.61,-237.54 183.23,-228.55 185.03,-228.47 185.41,-237.46 183.61,-237.54"/>
+<polyline fill="none" stroke="#333333" points="182.52,-233.08 187.02,-232.89"/>
+<polygon fill="#333333" stroke="#333333" points="566.98,-216.94 576.14,-220.61 571.81,-216.74 575.64,-216.58 575.64,-216.58 575.64,-216.58 571.81,-216.74 575.8,-212.52 566.98,-216.94"/>
+<ellipse fill="none" stroke="#333333" cx="561.66" cy="-217.16" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="311.7" y="-231.03" font-family="Helvetica,sans-Serif" font-size="10.00">employs</text>
+</g>
+<!-- ORDERS -->
+<g id="node6" class="node">
+<title>ORDERS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M885.79,-292.38C885.79,-292.38 780.19,-292.38 780.19,-292.38 774.19,-292.38 768.19,-286.38 768.19,-280.38 768.19,-280.38 768.19,-261.18 768.19,-261.18 768.19,-255.18 774.19,-249.18 780.19,-249.18 780.19,-249.18 885.79,-249.18 885.79,-249.18 891.79,-249.18 897.79,-255.18 897.79,-261.18 897.79,-261.18 897.79,-280.38 897.79,-280.38 897.79,-286.38 891.79,-292.38 885.79,-292.38"/>
+<text xml:space="preserve" text-anchor="middle" x="832.99" y="-266.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">ORDERS</text>
+</g>
+<!-- CITIES&#45;&gt;ORDERS -->
+<g id="edge4" class="edge">
+<title>CITIES-&gt;ORDERS</title>
+<path fill="none" stroke="#333333" d="M186.65,-241.42C218.77,-243.93 257.6,-246.76 292.53,-248.78 454.85,-258.14 644.88,-264.92 750.54,-268.31"/>
+<polygon fill="#333333" stroke="#333333" points="182.91,-245.64 183.62,-236.66 185.41,-236.8 184.71,-245.78 182.91,-245.64"/>
+<polyline fill="none" stroke="#333333" points="182.37,-241.08 186.86,-241.43"/>
+<polygon fill="#333333" stroke="#333333" points="758.68,-268.57 767.55,-272.9 763.51,-268.72 767.34,-268.85 767.34,-268.85 767.34,-268.85 763.51,-268.72 767.81,-264.81 758.68,-268.57"/>
+<ellipse fill="none" stroke="#333333" cx="753.37" cy="-268.4" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="453.67" y="-262.62" font-family="Helvetica,sans-Serif" font-size="10.00">hosts</text>
+</g>
+<!-- MENU_ITEMS -->
+<g id="node5" class="node">
+<title>MENU_ITEMS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M885.79,-434.38C885.79,-434.38 780.19,-434.38 780.19,-434.38 774.19,-434.38 768.19,-428.38 768.19,-422.38 768.19,-422.38 768.19,-403.18 768.19,-403.18 768.19,-397.18 774.19,-391.18 780.19,-391.18 780.19,-391.18 885.79,-391.18 885.79,-391.18 891.79,-391.18 897.79,-397.18 897.79,-403.18 897.79,-403.18 897.79,-422.38 897.79,-422.38 897.79,-428.38 891.79,-434.38 885.79,-434.38"/>
+<text xml:space="preserve" text-anchor="middle" x="832.99" y="-408.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">MENU_ITEMS</text>
+</g>
+<!-- RESTAURANTS&#45;&gt;MENU_ITEMS -->
+<g id="edge5" class="edge">
+<title>RESTAURANTS-&gt;MENU_ITEMS</title>
+<path fill="none" stroke="#333333" d="M522.8,-362.79C586.88,-373.15 682.89,-388.67 750.9,-399.67"/>
+<polygon fill="#333333" stroke="#333333" points="518.85,-366.71 520.28,-357.83 522.06,-358.11 520.62,-367 518.85,-366.71"/>
+<polyline fill="none" stroke="#333333" points="518.68,-362.13 523.12,-362.84"/>
+<polygon fill="#333333" stroke="#333333" points="758.77,-400.94 767.01,-406.37 763.54,-401.71 767.32,-402.32 767.32,-402.32 767.32,-402.32 763.54,-401.71 768.3,-398.38 758.77,-400.94"/>
+<ellipse fill="none" stroke="#333333" cx="753.52" cy="-400.09" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="643.33" y="-396.05" font-family="Helvetica,sans-Serif" font-size="10.00">offers</text>
+</g>
+<!-- RESTAURANTS&#45;&gt;ORDERS -->
+<g id="edge6" class="edge">
+<title>RESTAURANTS-&gt;ORDERS</title>
+<path fill="none" stroke="#333333" d="M523.18,-341.87C574.88,-333.87 647.39,-321.54 710.19,-306.78 723.47,-303.66 737.45,-299.94 751.01,-296.1"/>
+<polygon fill="#333333" stroke="#333333" points="520.45,-346.84 519.07,-337.95 520.85,-337.67 522.23,-346.57 520.45,-346.84"/>
+<polyline fill="none" stroke="#333333" points="518.87,-342.53 523.32,-341.85"/>
+<polygon fill="#333333" stroke="#333333" points="758.91,-293.81 768.68,-295.19 763.55,-292.46 767.23,-291.39 767.23,-291.39 767.23,-291.39 763.55,-292.46 766.43,-287.41 758.91,-293.81"/>
+<ellipse fill="none" stroke="#333333" cx="753.8" cy="-295.29" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="643.33" y="-335.9" font-family="Helvetica,sans-Serif" font-size="10.00">receives</text>
+</g>
+<!-- CUSTOMERS&#45;&gt;ORDERS -->
+<g id="edge7" class="edge">
+<title>CUSTOMERS-&gt;ORDERS</title>
+<path fill="none" stroke="#333333" d="M523.03,-46.48C577.43,-58.27 653.57,-80.49 710.19,-119.78 753.55,-149.86 789.46,-199.69 810.79,-233.82"/>
+<polygon fill="#333333" stroke="#333333" points="518.76,-50.17 520.64,-41.37 522.4,-41.74 520.52,-50.54 518.76,-50.17"/>
+<polyline fill="none" stroke="#333333" points="518.82,-45.58 523.22,-46.52"/>
+<polygon fill="#333333" stroke="#333333" points="814.97,-240.72 816.17,-250.52 817.48,-244.86 819.46,-248.14 819.46,-248.14 819.46,-248.14 817.48,-244.86 823.1,-246.33 814.97,-240.72"/>
+<ellipse fill="none" stroke="#333333" cx="812.22" cy="-236.17" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="643.33" y="-122.78" font-family="Helvetica,sans-Serif" font-size="10.00">places</text>
+</g>
+<!-- REDEMPTIONS -->
+<g id="node11" class="node">
+<title>REDEMPTIONS</title>
+<path fill="#fff4dd" stroke="#2b5c8a" d="M1213.65,-83.38C1213.65,-83.38 1108.05,-83.38 1108.05,-83.38 1102.05,-83.38 1096.05,-77.38 1096.05,-71.38 1096.05,-71.38 1096.05,-52.18 1096.05,-52.18 1096.05,-46.18 1102.05,-40.18 1108.05,-40.18 1108.05,-40.18 1213.65,-40.18 1213.65,-40.18 1219.65,-40.18 1225.65,-46.18 1225.65,-52.18 1225.65,-52.18 1225.65,-71.38 1225.65,-71.38 1225.65,-77.38 1219.65,-83.38 1213.65,-83.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-65.68" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">REDEMPTIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-50.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">(associative)</text>
+</g>
+<!-- CUSTOMERS&#45;&gt;REDEMPTIONS -->
+<g id="edge15" class="edge">
+<title>CUSTOMERS-&gt;REDEMPTIONS</title>
+<path fill="none" stroke="#333333" d="M522.98,-22.98C610.12,-9.59 765.4,8.76 897.79,-4.78 961.11,-11.26 975.86,-20.2 1038.05,-33.78 1051.24,-36.66 1065.21,-39.79 1078.81,-42.89"/>
+<polygon fill="#333333" stroke="#333333" points="520.21,-27.97 518.83,-19.07 520.61,-18.8 521.99,-27.69 520.21,-27.97"/>
+<polyline fill="none" stroke="#333333" points="518.63,-23.66 523.08,-22.97"/>
+<polygon fill="#333333" stroke="#333333" points="1086.65,-44.68 1094.52,-50.64 1091.36,-45.76 1095.1,-46.61 1095.1,-46.61 1095.1,-46.61 1091.36,-45.76 1096.33,-42.74 1086.65,-44.68"/>
+<ellipse fill="none" stroke="#333333" cx="1081.46" cy="-43.49" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="832.99" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.00">claims</text>
+</g>
+<!-- DELIVERIES -->
+<g id="node9" class="node">
+<title>DELIVERIES</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M1213.65,-210.38C1213.65,-210.38 1108.05,-210.38 1108.05,-210.38 1102.05,-210.38 1096.05,-204.38 1096.05,-198.38 1096.05,-198.38 1096.05,-179.18 1096.05,-179.18 1096.05,-173.18 1102.05,-167.18 1108.05,-167.18 1108.05,-167.18 1213.65,-167.18 1213.65,-167.18 1219.65,-167.18 1225.65,-173.18 1225.65,-179.18 1225.65,-179.18 1225.65,-198.38 1225.65,-198.38 1225.65,-204.38 1219.65,-210.38 1213.65,-210.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-184.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">DELIVERIES</text>
+</g>
+<!-- DELIVERY_RIDERS&#45;&gt;DELIVERIES -->
+<g id="edge12" class="edge">
+<title>DELIVERY_RIDERS-&gt;DELIVERIES</title>
+<path fill="none" stroke="#333333" d="M722.7,-195.75C802.06,-179.63 928.37,-159.83 1038.05,-168.78 1051.12,-169.84 1064.9,-171.54 1078.3,-173.51"/>
+<polygon fill="#333333" stroke="#333333" points="712.17,-202.52 710.35,-193.71 712.11,-193.34 713.94,-202.16 712.17,-202.52"/>
+<polyline fill="none" stroke="#333333" points="710.38,-198.3 714.79,-197.39"/>
+<ellipse fill="none" stroke="#333333" cx="718.8" cy="-196.55" rx="3.6" ry="3.6"/>
+<polygon fill="#333333" stroke="#333333" points="1086.39,-174.78 1094.66,-180.17 1091.17,-175.53 1094.95,-176.12 1094.95,-176.12 1094.95,-176.12 1091.17,-175.53 1095.91,-172.17 1086.39,-174.78"/>
+<ellipse fill="none" stroke="#333333" cx="1081.14" cy="-173.96" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="832.99" y="-190.03" font-family="Helvetica,sans-Serif" font-size="10.00">assigned to</text>
+</g>
+<!-- ORDER_ITEMS -->
+<g id="node7" class="node">
+<title>ORDER_ITEMS</title>
+<path fill="#fff4dd" stroke="#2b5c8a" d="M1213.65,-425.38C1213.65,-425.38 1108.05,-425.38 1108.05,-425.38 1102.05,-425.38 1096.05,-419.38 1096.05,-413.38 1096.05,-413.38 1096.05,-394.18 1096.05,-394.18 1096.05,-388.18 1102.05,-382.18 1108.05,-382.18 1108.05,-382.18 1213.65,-382.18 1213.65,-382.18 1219.65,-382.18 1225.65,-388.18 1225.65,-394.18 1225.65,-394.18 1225.65,-413.38 1225.65,-413.38 1225.65,-419.38 1219.65,-425.38 1213.65,-425.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-407.68" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">ORDER_ITEMS</text>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-392.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">(associative)</text>
+</g>
+<!-- MENU_ITEMS&#45;&gt;ORDER_ITEMS -->
+<g id="edge9" class="edge">
+<title>MENU_ITEMS-&gt;ORDER_ITEMS</title>
+<path fill="none" stroke="#333333" d="M902.38,-410.89C953.7,-409.47 1024.14,-407.53 1078.37,-406.03"/>
+<polygon fill="#333333" stroke="#333333" points="899,-415.48 898.75,-406.49 900.55,-406.44 900.8,-415.43 899,-415.48"/>
+<polyline fill="none" stroke="#333333" points="897.98,-411.01 902.48,-410.89"/>
+<polygon fill="#333333" stroke="#333333" points="1086.4,-405.81 1095.5,-409.61 1091.23,-405.67 1095.06,-405.57 1095.06,-405.57 1095.06,-405.57 1091.23,-405.67 1095.28,-401.51 1086.4,-405.81"/>
+<ellipse fill="none" stroke="#333333" cx="1081.08" cy="-405.95" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="996.92" y="-412.35" font-family="Helvetica,sans-Serif" font-size="10.00">appears in</text>
+</g>
+<!-- ORDERS&#45;&gt;ORDER_ITEMS -->
+<g id="edge8" class="edge">
+<title>ORDERS-&gt;ORDER_ITEMS</title>
+<path fill="none" stroke="#333333" d="M891.74,-294.35C948.2,-317.39 1034.09,-352.45 1093.36,-376.64"/>
+<polygon fill="#333333" stroke="#333333" points="886.93,-297.25 890.33,-288.91 892,-289.59 888.6,-297.93 886.93,-297.25"/>
+<polyline fill="none" stroke="#333333" points="887.8,-292.74 891.96,-294.44"/>
+<polygon fill="#333333" stroke="#333333" points="1097.32,-378.26 1104.12,-385.41 1101.79,-380.08 1105.34,-381.53 1105.34,-381.53 1105.34,-381.53 1101.79,-380.08 1107.18,-377.91 1097.32,-378.26"/>
+<polygon fill="#333333" stroke="#333333" points="1097.06,-373.29 1093.66,-381.62 1091.99,-380.94 1095.39,-372.61 1097.06,-373.29"/>
+<polyline fill="none" stroke="#333333" points="1096.19,-377.8 1092.02,-376.09"/>
+<text xml:space="preserve" text-anchor="middle" x="996.92" y="-356.1" font-family="Helvetica,sans-Serif" font-size="10.00">contains (1..*)</text>
+</g>
+<!-- PAYMENTS -->
+<g id="node8" class="node">
+<title>PAYMENTS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M1213.65,-333.38C1213.65,-333.38 1108.05,-333.38 1108.05,-333.38 1102.05,-333.38 1096.05,-327.38 1096.05,-321.38 1096.05,-321.38 1096.05,-302.18 1096.05,-302.18 1096.05,-296.18 1102.05,-290.18 1108.05,-290.18 1108.05,-290.18 1213.65,-290.18 1213.65,-290.18 1219.65,-290.18 1225.65,-296.18 1225.65,-302.18 1225.65,-302.18 1225.65,-321.38 1225.65,-321.38 1225.65,-327.38 1219.65,-333.38 1213.65,-333.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1160.85" y="-307.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">PAYMENTS</text>
+</g>
+<!-- ORDERS&#45;&gt;PAYMENTS -->
+<g id="edge10" class="edge">
+<title>ORDERS-&gt;PAYMENTS</title>
+<path fill="none" stroke="#333333" d="M902.38,-279.38C954.92,-285.99 1027.51,-295.13 1082.22,-302.01"/>
+<polygon fill="#333333" stroke="#333333" points="898.31,-283.41 899.43,-274.48 901.22,-274.7 900.1,-283.63 898.31,-283.41"/>
+<polyline fill="none" stroke="#333333" points="897.98,-278.83 902.44,-279.39"/>
+<polygon fill="#333333" stroke="#333333" points="1086.46,-302.54 1094.89,-307.69 1091.26,-303.15 1095.06,-303.63 1095.06,-303.63 1095.06,-303.63 1091.26,-303.15 1095.9,-299.65 1086.46,-302.54"/>
+<polygon fill="#333333" stroke="#333333" points="1084.92,-297.82 1083.8,-306.74 1082.02,-306.52 1083.14,-297.59 1084.92,-297.82"/>
+<polyline fill="none" stroke="#333333" points="1085.26,-302.39 1080.79,-301.83"/>
+<text xml:space="preserve" text-anchor="middle" x="996.92" y="-299.16" font-family="Helvetica,sans-Serif" font-size="10.00">attempted by (1..*)</text>
+</g>
+<!-- ORDERS&#45;&gt;DELIVERIES -->
+<g id="edge11" class="edge">
+<title>ORDERS-&gt;DELIVERIES</title>
+<path fill="none" stroke="#333333" d="M902.04,-253.65C955.04,-240.32 1028.6,-221.8 1083.59,-207.97"/>
+<polygon fill="#333333" stroke="#333333" points="899.95,-258.82 897.75,-250.09 899.5,-249.65 901.7,-258.38 899.95,-258.82"/>
+<polyline fill="none" stroke="#333333" points="897.98,-254.68 902.34,-253.58"/>
+<polygon fill="#333333" stroke="#333333" points="1093.76,-200.77 1095.95,-209.5 1094.21,-209.94 1092.01,-201.21 1093.76,-200.77"/>
+<polyline fill="none" stroke="#333333" points="1095.73,-204.91 1091.36,-206.01"/>
+<ellipse fill="none" stroke="#333333" cx="1087.39" cy="-207.01" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="996.92" y="-242.53" font-family="Helvetica,sans-Serif" font-size="10.00">fulfilled by (0..1)</text>
+</g>
+<!-- ORDERS&#45;&gt;REDEMPTIONS -->
+<g id="edge14" class="edge">
+<title>ORDERS-&gt;REDEMPTIONS</title>
+<path fill="none" stroke="#333333" d="M871.99,-246.4C931.22,-208.42 1045.5,-135.12 1110.84,-93.21"/>
+<polygon fill="#333333" stroke="#333333" points="871.43,-252.11 866.57,-244.53 868.09,-243.56 872.95,-251.14 871.43,-252.11"/>
+<polyline fill="none" stroke="#333333" points="868.24,-248.81 872.03,-246.38"/>
+<polygon fill="#333333" stroke="#333333" points="1117.7,-88.81 1127.47,-87.36 1121.77,-86.2 1125,-84.13 1125,-84.13 1125,-84.13 1121.77,-86.2 1123.09,-80.54 1117.7,-88.81"/>
+<ellipse fill="none" stroke="#333333" cx="1113.23" cy="-91.68" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="996.92" y="-194.14" font-family="Helvetica,sans-Serif" font-size="10.00">uses</text>
+</g>
+<!-- PAYMENT_AUDIT -->
+<g id="node12" class="node">
+<title>PAYMENT_AUDIT</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M1505.4,-333.38C1505.4,-333.38 1399.8,-333.38 1399.8,-333.38 1393.8,-333.38 1387.8,-327.38 1387.8,-321.38 1387.8,-321.38 1387.8,-302.18 1387.8,-302.18 1387.8,-296.18 1393.8,-290.18 1399.8,-290.18 1399.8,-290.18 1505.4,-290.18 1505.4,-290.18 1511.4,-290.18 1517.4,-296.18 1517.4,-302.18 1517.4,-302.18 1517.4,-321.38 1517.4,-321.38 1517.4,-327.38 1511.4,-333.38 1505.4,-333.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1452.6" y="-307.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">PAYMENT_AUDIT</text>
+</g>
+<!-- PAYMENTS&#45;&gt;PAYMENT_AUDIT -->
+<g id="edge17" class="edge">
+<title>PAYMENTS-&gt;PAYMENT_AUDIT</title>
+<path fill="none" stroke="#333333" d="M1230.06,-311.78C1271.85,-311.78 1325.61,-311.78 1369.7,-311.78"/>
+<polygon fill="#333333" stroke="#333333" points="1226.69,-316.28 1226.69,-307.28 1228.49,-307.28 1228.49,-316.28 1226.69,-316.28"/>
+<polyline fill="none" stroke="#333333" points="1225.79,-311.78 1230.29,-311.78"/>
+<polygon fill="#333333" stroke="#333333" points="1377.98,-311.78 1386.98,-315.83 1382.81,-311.78 1386.65,-311.78 1386.65,-311.78 1386.65,-311.78 1382.81,-311.78 1386.98,-307.73 1377.98,-311.78"/>
+<ellipse fill="none" stroke="#333333" cx="1372.66" cy="-311.78" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1306.72" y="-314.78" font-family="Helvetica,sans-Serif" font-size="10.00">audited by</text>
+</g>
+<!-- VOUCHERS -->
+<g id="node10" class="node">
+<title>VOUCHERS</title>
+<path fill="#eaf2fb" stroke="#2b5c8a" d="M506.47,-135.38C506.47,-135.38 400.87,-135.38 400.87,-135.38 394.87,-135.38 388.87,-129.38 388.87,-123.38 388.87,-123.38 388.87,-104.18 388.87,-104.18 388.87,-98.18 394.87,-92.18 400.87,-92.18 400.87,-92.18 506.47,-92.18 506.47,-92.18 512.47,-92.18 518.47,-98.18 518.47,-104.18 518.47,-104.18 518.47,-123.38 518.47,-123.38 518.47,-129.38 512.47,-135.38 506.47,-135.38"/>
+<text xml:space="preserve" text-anchor="middle" x="453.67" y="-109.88" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">VOUCHERS</text>
+</g>
+<!-- VOUCHERS&#45;&gt;ORDERS -->
+<g id="edge16" class="edge">
+<title>VOUCHERS-&gt;ORDERS</title>
+<path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M531.08,-127.51C594.44,-139.61 678.99,-157.62 710.19,-172.78 743.3,-188.86 775.51,-215.41 798.48,-236.82"/>
+<polygon fill="#333333" stroke="#333333" points="518.76,-129.76 520.43,-120.92 522.2,-121.25 520.53,-130.09 518.76,-129.76"/>
+<polyline fill="none" stroke="#333333" points="518.71,-125.17 523.13,-126.01"/>
+<ellipse fill="none" stroke="#333333" cx="527.16" cy="-126.77" rx="3.6" ry="3.6"/>
+<polygon fill="#333333" stroke="#333333" points="804.47,-242.56 808.15,-251.72 807.95,-245.91 810.72,-248.56 810.72,-248.56 810.72,-248.56 807.95,-245.91 813.76,-245.88 804.47,-242.56"/>
+<ellipse fill="none" stroke="#333333" cx="800.63" cy="-238.88" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="643.33" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.00">applied to (optional)</text>
+</g>
+<!-- VOUCHERS&#45;&gt;REDEMPTIONS -->
+<g id="edge13" class="edge">
+<title>VOUCHERS-&gt;REDEMPTIONS</title>
+<path fill="none" stroke="#333333" d="M523.07,-95.03C540.37,-90.97 559,-87.18 576.47,-84.78 754.24,-60.35 965.12,-58.71 1078.3,-60.02"/>
+<polygon fill="#333333" stroke="#333333" points="520.62,-100.24 518.54,-91.48 520.29,-91.06 522.37,-99.82 520.62,-100.24"/>
+<polyline fill="none" stroke="#333333" points="518.7,-96.07 523.08,-95.03"/>
+<polygon fill="#333333" stroke="#333333" points="1086.28,-60.13 1095.22,-64.3 1091.11,-60.19 1094.94,-60.24 1094.94,-60.24 1094.94,-60.24 1091.11,-60.19 1095.33,-56.2 1086.28,-60.13"/>
+<ellipse fill="none" stroke="#333333" cx="1080.96" cy="-60.05" rx="3.6" ry="3.6"/>
+<text xml:space="preserve" text-anchor="middle" x="832.99" y="-69.54" font-family="Helvetica,sans-Serif" font-size="10.00">redeemed by</text>
+</g>
+<!-- legend -->
+<g id="node13" class="node">
+<title>legend</title>
+<polygon fill="none" stroke="#999999" points="8,-297.58 8,-463.98 226.53,-463.98 226.53,-297.58 8,-297.58"/>
+<text xml:space="preserve" text-anchor="start" x="15" y="-448.08" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Legend</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-422.78" font-family="Helvetica,sans-Serif" font-size="11.00">|  ——  exactly one</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-399.58" font-family="Helvetica,sans-Serif" font-size="11.00">o|  ——  zero or one</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-376.38" font-family="Helvetica,sans-Serif" font-size="11.00">o&lt;  ——  zero or many</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-353.18" font-family="Helvetica,sans-Serif" font-size="11.00">|&lt;  ——  one or many</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-329.98" font-family="Helvetica,sans-Serif" font-size="11.00">Dashed = optional FK (orders.voucher_id)</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-306.78" font-family="Helvetica,sans-Serif" font-size="11.00">Yellow = associative (M:N) entity</text>
+</g>
+</g>
+</svg>

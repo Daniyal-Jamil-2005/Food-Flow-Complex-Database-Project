@@ -1,0 +1,9 @@
+data/generated/
+node_modules/
+!api/node_modules/.gitkeep
+__pycache__/
+*.pyc
+*.log
+Evidence_Appendix.pdf
+FoodFlow Report and solution Daniyal Muaaz Aymal.pdf
+FoodFlow_Proposal.docx

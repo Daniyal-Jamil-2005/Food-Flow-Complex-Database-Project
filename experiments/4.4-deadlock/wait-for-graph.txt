@@ -1,0 +1,5 @@
+  pid   | blocking_pids |                                                             query                                                              
+--------+---------------+--------------------------------------------------------------------------------------------------------------------------------
+ 173941 | {173948}      | BEGIN; UPDATE deadlock_probe SET value=1 WHERE id=1; SELECT pg_sleep(2); UPDATE deadlock_probe SET value=1 WHERE id=2; COMMIT;
+(1 row)
+

@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1283pt" height="1931pt" viewBox="0.00 0.00 1283.00 1931.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 1902.2)">
+<title>P</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-1902.2 1254.01,-1902.2 1254.01,28.8 -28.8,28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="612.6" y="-1851.4" font-family="Helvetica,sans-Serif" font-size="20.00">Figure 3 — Physical design: Citus ff_dist (distributed by city) + MongoDB ff_events</text>
+<g id="clust1" class="cluster">
+<title>cluster_ref</title>
+<path fill="#e3f2fd" stroke="#1565c0" d="M62.46,-966C62.46,-966 490.22,-966 490.22,-966 496.22,-966 502.22,-972 502.22,-978 502.22,-978 502.22,-1213 502.22,-1213 502.22,-1219 496.22,-1225 490.22,-1225 490.22,-1225 62.46,-1225 62.46,-1225 56.46,-1225 50.46,-1219 50.46,-1213 50.46,-1213 50.46,-978 50.46,-978 50.46,-972 56.46,-966 62.46,-966"/>
+<text xml:space="preserve" text-anchor="start" x="58.46" y="-1204" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#1565c0">Reference tables — replicated to every worker</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_city</title>
+<path fill="#e8f5e9" stroke="#2e7d32" d="M215.74,-218C215.74,-218 1205.21,-218 1205.21,-218 1211.21,-218 1217.21,-224 1217.21,-230 1217.21,-230 1217.21,-946 1217.21,-946 1217.21,-952 1211.21,-958 1205.21,-958 1205.21,-958 215.74,-958 215.74,-958 209.74,-958 203.74,-952 203.74,-946 203.74,-946 203.74,-230 203.74,-230 203.74,-224 209.74,-218 215.74,-218"/>
+<text xml:space="preserve" text-anchor="start" x="468.8" y="-937" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#2e7d32">City-colocated group — distribution column city_id</text>
+<text xml:space="preserve" text-anchor="start" x="384.58" y="-917" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#2e7d32">shards: LHR | KHI | ISB  (each worker holds a different city, not a backup)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_cust</title>
+<polygon fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="5,2" points="211.74,-226 211.74,-390 886.19,-390 886.19,-226 211.74,-226"/>
+<text xml:space="preserve" text-anchor="middle" x="548.97" y="-368" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#6a1b9a">customers → vertical fragments</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_menu</title>
+<polygon fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="5,2" points="747.6,-550 747.6,-714 1178.39,-714 1178.39,-550 747.6,-550"/>
+<text xml:space="preserve" text-anchor="middle" x="962.99" y="-692" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#6a1b9a">menu_items → vertical fragments</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_v</title>
+<path fill="#ffebee" stroke="#c62828" d="M746.44,-8C746.44,-8 1202.16,-8 1202.16,-8 1208.16,-8 1214.16,-14 1214.16,-20 1214.16,-20 1214.16,-198 1214.16,-198 1214.16,-204 1208.16,-210 1202.16,-210 1202.16,-210 746.44,-210 746.44,-210 740.44,-210 734.44,-204 734.44,-198 734.44,-198 734.44,-20 734.44,-20 734.44,-14 740.44,-8 746.44,-8"/>
+<text xml:space="preserve" text-anchor="start" x="767.05" y="-189" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#c62828">Voucher group — distributed by voucher_id</text>
+<text xml:space="preserve" text-anchor="start" x="799.76" y="-169" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#c62828">LHR only (single owner of national cap)</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_m</title>
+<path fill="#f1f8e9" stroke="#4e6e2e" d="M12,-1233C12,-1233 540.68,-1233 540.68,-1233 546.68,-1233 552.68,-1239 552.68,-1245 552.68,-1245 552.68,-1725 552.68,-1725 552.68,-1731 546.68,-1737 540.68,-1737 540.68,-1737 12,-1737 12,-1737 6,-1737 0,-1731 0,-1725 0,-1725 0,-1245 0,-1245 0,-1239 6,-1233 12,-1233"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-1716" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00" fill="#4e6e2e">MongoDB ff_events — document model (not normalized)</text>
+</g>
+<!-- d_cities -->
+<g id="node1" class="node">
+<title>d_cities</title>
+<polygon fill="#ffffff" stroke="none" points="243.02,-977.6 243.02,-1064.4 308.66,-1064.4 308.66,-977.6 243.02,-977.6"/>
+<polygon fill="none" stroke="#555555" points="243.02,-977.6 243.02,-1064.4 308.66,-1064.4 308.66,-977.6 243.02,-977.6"/>
+<polygon fill="#1565c0" stroke="none" points="244.02,-1042.2 244.02,-1063.4 307.66,-1063.4 307.66,-1042.2 244.02,-1042.2"/>
+<text xml:space="preserve" text-anchor="start" x="261.78" y="-1050.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">cities</text>
+<text xml:space="preserve" text-anchor="start" x="248.02" y="-1029.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="282.87" y="-1029.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="288.98" y="-1029.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="248.02" y="-1008.1" font-family="Helvetica,sans-Serif" font-size="11.00">code  </text>
+<text xml:space="preserve" text-anchor="start" x="277.99" y="-1008.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">UQ</text>
+<text xml:space="preserve" text-anchor="start" x="248.02" y="-986.9" font-family="Helvetica,sans-Serif" font-size="11.00">name  </text>
+<text xml:space="preserve" text-anchor="start" x="281.65" y="-986.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">UQ</text>
+</g>
+<!-- c_orders -->
+<g id="node3" class="node">
+<title>c_orders</title>
+<polygon fill="#ffffff" stroke="none" points="734.24,-402.4 734.24,-531.6 901.39,-531.6 901.39,-402.4 734.24,-402.4"/>
+<polygon fill="none" stroke="#555555" points="734.24,-402.4 734.24,-531.6 901.39,-531.6 901.39,-402.4 734.24,-402.4"/>
+<polygon fill="#2e7d32" stroke="none" points="735.24,-509.4 735.24,-530.6 900.39,-530.6 900.39,-509.4 735.24,-509.4"/>
+<text xml:space="preserve" text-anchor="start" x="800.7" y="-517.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">orders</text>
+<text xml:space="preserve" text-anchor="start" x="739.24" y="-496.5" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="774.09" y="-496.5" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="780.2" y="-496.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="739.24" y="-475.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">order_id</text>
+<text xml:space="preserve" text-anchor="start" x="783.25" y="-475.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="789.36" y="-475.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="739.24" y="-454.1" font-family="Helvetica,sans-Serif" font-size="11.00">customer_id  </text>
+<text xml:space="preserve" text-anchor="start" x="805.27" y="-454.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">FK</text>
+<text xml:space="preserve" text-anchor="start" x="739.24" y="-430.8" font-family="Helvetica,sans-Serif" font-size="11.00">restaurant_id, voucher_id</text>
+<text xml:space="preserve" text-anchor="start" x="739.24" y="-409.6" font-family="Helvetica,sans-Serif" font-size="11.00">status, total_amount, created_at</text>
+</g>
+<!-- d_cities&#45;&gt;c_orders -->
+<g id="edge1" class="edge">
+<title>d_cities-&gt;c_orders</title>
+<path fill="none" stroke="#555555" d="M319.77,-972.3C395.84,-886.75 560.67,-704.57 722.75,-548.56"/>
+<polygon fill="#555555" stroke="#555555" points="320.98,-978.47 313.5,-971.83 314.83,-970.33 322.31,-976.98 320.98,-978.47"/>
+<polyline fill="none" stroke="#555555" points="316.58,-975.9 319.9,-972.16"/>
+<polygon fill="#555555" stroke="#555555" points="728.95,-542.62 739.28,-538.95 732.8,-538.93 735.92,-535.93 735.92,-535.93 735.92,-535.93 732.8,-538.93 733.05,-532.45 728.95,-542.62"/>
+<ellipse fill="none" stroke="#555555" cx="724.82" cy="-546.57" rx="4" ry="4"/>
+</g>
+<!-- d_rest -->
+<g id="node2" class="node">
+<title>d_rest</title>
+<polygon fill="#ffffff" stroke="none" points="217.03,-1094.6 217.03,-1181.4 334.64,-1181.4 334.64,-1094.6 217.03,-1094.6"/>
+<polygon fill="none" stroke="#555555" points="217.03,-1094.6 217.03,-1181.4 334.64,-1181.4 334.64,-1094.6 217.03,-1094.6"/>
+<polygon fill="#1565c0" stroke="none" points="218.03,-1159.2 218.03,-1180.4 333.64,-1180.4 333.64,-1159.2 218.03,-1159.2"/>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1167.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">restaurants</text>
+<text xml:space="preserve" text-anchor="start" x="222.03" y="-1146.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">restaurant_id</text>
+<text xml:space="preserve" text-anchor="start" x="291.72" y="-1146.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="297.84" y="-1146.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="222.03" y="-1125.1" font-family="Helvetica,sans-Serif" font-size="11.00">city_id  </text>
+<text xml:space="preserve" text-anchor="start" x="259.33" y="-1125.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">FK</text>
+<text xml:space="preserve" text-anchor="start" x="222.03" y="-1101.8" font-family="Helvetica,sans-Serif" font-size="11.00">name, address, active</text>
+</g>
+<!-- d_rest&#45;&gt;c_orders -->
+<g id="edge2" class="edge">
+<title>d_rest-&gt;c_orders</title>
+<path fill="none" stroke="#555555" d="M347.41,-1143.95C410.81,-1145.06 501.56,-1135.41 552.68,-1079 596.53,-1030.61 560.91,-847.42 585.68,-787 615.04,-715.37 657.15,-718.48 693.24,-650 713.38,-611.8 702.72,-591.06 723.13,-552.11"/>
+<polygon fill="#555555" stroke="#555555" points="343.4,-1148.86 343.63,-1138.86 345.62,-1138.91 345.4,-1148.91 343.4,-1148.86"/>
+<polyline fill="none" stroke="#555555" points="342.51,-1143.84 347.51,-1143.95"/>
+<polygon fill="#555555" stroke="#555555" points="727.73,-544.42 736.73,-538.16 730.47,-539.85 732.7,-536.13 732.7,-536.13 732.7,-536.13 730.47,-539.85 729.01,-533.53 727.73,-544.42"/>
+<ellipse fill="none" stroke="#555555" cx="724.79" cy="-549.33" rx="4" ry="4"/>
+</g>
+<!-- c_mc -->
+<g id="node10" class="node">
+<title>c_mc</title>
+<polygon fill="#ffffff" stroke="none" points="763.6,-562 763.6,-670 872.04,-670 872.04,-562 763.6,-562"/>
+<polygon fill="none" stroke="#555555" points="763.6,-562 763.6,-670 872.04,-670 872.04,-562 763.6,-562"/>
+<polygon fill="#6a1b9a" stroke="none" points="764.6,-647.8 764.6,-669 871.04,-669 871.04,-647.8 764.6,-647.8"/>
+<text xml:space="preserve" text-anchor="start" x="780.83" y="-656.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">menu_catalog</text>
+<text xml:space="preserve" text-anchor="start" x="768.6" y="-634.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="803.44" y="-634.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="809.56" y="-634.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="768.6" y="-613.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">item_id</text>
+<text xml:space="preserve" text-anchor="start" x="807.11" y="-613.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="813.22" y="-613.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="768.6" y="-590.4" font-family="Helvetica,sans-Serif" font-size="11.00">restaurant_id</text>
+<text xml:space="preserve" text-anchor="start" x="768.6" y="-569.2" font-family="Helvetica,sans-Serif" font-size="11.00">name, price, is_deal</text>
+</g>
+<!-- d_rest&#45;&gt;c_mc -->
+<g id="edge3" class="edge">
+<title>d_rest-&gt;c_mc</title>
+<path fill="none" stroke="#555555" d="M347.04,-1139.4C407.45,-1137.07 493.9,-1124.9 552.68,-1079 554.43,-1077.63 692.44,-794.07 693.24,-792 712.25,-742.8 695.33,-720.74 726.24,-678 730.58,-672 735.68,-666.4 741.22,-661.21"/>
+<polygon fill="#555555" stroke="#555555" points="343.55,-1144.52 343.2,-1134.53 345.2,-1134.46 345.55,-1144.45 343.55,-1144.52"/>
+<polyline fill="none" stroke="#555555" points="342.37,-1139.56 347.37,-1139.39"/>
+<polygon fill="#555555" stroke="#555555" points="747.76,-655.77 758.32,-652.84 751.86,-652.36 755.19,-649.59 755.19,-649.59 755.19,-649.59 751.86,-652.36 752.56,-645.92 747.76,-655.77"/>
+<ellipse fill="none" stroke="#555555" cx="743.36" cy="-659.43" rx="4" ry="4"/>
+</g>
+<!-- c_order_items -->
+<g id="node4" class="node">
+<title>c_order_items</title>
+<polygon fill="#ffffff" stroke="none" points="1070.15,-424 1070.15,-532 1172.49,-532 1172.49,-424 1070.15,-424"/>
+<polygon fill="none" stroke="#555555" points="1070.15,-424 1070.15,-532 1172.49,-532 1172.49,-424 1070.15,-424"/>
+<polygon fill="#2e7d32" stroke="none" points="1071.15,-509.8 1071.15,-531 1171.49,-531 1171.49,-509.8 1071.15,-509.8"/>
+<text xml:space="preserve" text-anchor="start" x="1089.84" y="-518.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">order_items</text>
+<text xml:space="preserve" text-anchor="start" x="1075.15" y="-496.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="1110" y="-496.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1116.11" y="-496.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1075.15" y="-475.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">order_id</text>
+<text xml:space="preserve" text-anchor="start" x="1119.16" y="-475.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1125.28" y="-475.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1075.15" y="-454.5" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">item_id</text>
+<text xml:space="preserve" text-anchor="start" x="1113.66" y="-454.5" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1119.78" y="-454.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1075.15" y="-431.2" font-family="Helvetica,sans-Serif" font-size="11.00">quantity, unit_price</text>
+</g>
+<!-- c_orders&#45;&gt;c_order_items -->
+<g id="edge4" class="edge">
+<title>c_orders-&gt;c_order_items</title>
+<path fill="none" stroke="#555555" d="M914.25,-470.48C955.74,-472 1003.71,-473.75 1042.92,-475.18"/>
+<polygon fill="#555555" stroke="#555555" points="910.09,-475.33 910.46,-465.34 912.46,-465.41 912.09,-475.41 910.09,-475.33"/>
+<polyline fill="none" stroke="#555555" points="909.28,-470.3 914.27,-470.48"/>
+<polygon fill="#555555" stroke="#555555" points="1051.93,-475.5 1061.76,-480.37 1057.26,-475.7 1061.59,-475.86 1061.59,-475.86 1061.59,-475.86 1057.26,-475.7 1062.09,-471.37 1051.93,-475.5"/>
+<ellipse fill="none" stroke="#555555" cx="1046.22" cy="-475.3" rx="4" ry="4"/>
+</g>
+<!-- c_payments -->
+<g id="node5" class="node">
+<title>c_payments</title>
+<polygon fill="#ffffff" stroke="none" points="1041.43,-264.4 1041.43,-393.6 1201.21,-393.6 1201.21,-264.4 1041.43,-264.4"/>
+<polygon fill="none" stroke="#555555" points="1041.43,-264.4 1041.43,-393.6 1201.21,-393.6 1201.21,-264.4 1041.43,-264.4"/>
+<polygon fill="#2e7d32" stroke="none" points="1042.43,-371.4 1042.43,-392.6 1200.21,-392.6 1200.21,-371.4 1042.43,-371.4"/>
+<text xml:space="preserve" text-anchor="start" x="1095.64" y="-379.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">payments</text>
+<text xml:space="preserve" text-anchor="start" x="1046.43" y="-358.5" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="1081.28" y="-358.5" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1087.39" y="-358.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1046.43" y="-337.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">payment_id</text>
+<text xml:space="preserve" text-anchor="start" x="1107.56" y="-337.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1113.67" y="-337.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1046.43" y="-316.1" font-family="Helvetica,sans-Serif" font-size="11.00">order_id  </text>
+<text xml:space="preserve" text-anchor="start" x="1092.9" y="-316.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">FK</text>
+<text xml:space="preserve" text-anchor="start" x="1046.43" y="-292.8" font-family="Helvetica,sans-Serif" font-size="11.00">UQ (city_id, idempotency_key)</text>
+<text xml:space="preserve" text-anchor="start" x="1046.43" y="-271.6" font-family="Helvetica,sans-Serif" font-size="11.00">amount, status, created_at</text>
+</g>
+<!-- c_orders&#45;&gt;c_payments -->
+<g id="edge5" class="edge">
+<title>c_orders-&gt;c_payments</title>
+<path fill="none" stroke="#555555" d="M913.45,-423.68C946.02,-408.78 982.66,-392.01 1015.96,-376.77"/>
+<polygon fill="#555555" stroke="#555555" points="912.27,-429.73 908.11,-420.63 909.92,-419.8 914.09,-428.89 912.27,-429.73"/>
+<polyline fill="none" stroke="#555555" points="909.28,-425.6 913.82,-423.51"/>
+<polygon fill="#555555" stroke="#555555" points="1024.15,-373.02 1035.11,-372.95 1029,-370.8 1032.94,-369 1032.94,-369 1032.94,-369 1029,-370.8 1031.37,-364.76 1024.15,-373.02"/>
+<ellipse fill="none" stroke="#555555" cx="1018.95" cy="-375.4" rx="4" ry="4"/>
+</g>
+<!-- c_deliveries -->
+<g id="node6" class="node">
+<title>c_deliveries</title>
+<polygon fill="#ffffff" stroke="none" points="1063.74,-726.2 1063.74,-897.8 1178.9,-897.8 1178.9,-726.2 1063.74,-726.2"/>
+<polygon fill="none" stroke="#555555" points="1063.74,-726.2 1063.74,-897.8 1178.9,-897.8 1178.9,-726.2 1063.74,-726.2"/>
+<polygon fill="#2e7d32" stroke="none" points="1064.74,-875.6 1064.74,-896.8 1177.9,-896.8 1177.9,-875.6 1064.74,-875.6"/>
+<text xml:space="preserve" text-anchor="start" x="1095.94" y="-883.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">deliveries</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-862.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="1103.59" y="-862.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1109.7" y="-862.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-841.5" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">delivery_id</text>
+<text xml:space="preserve" text-anchor="start" x="1126.22" y="-841.5" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1132.33" y="-841.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-820.3" font-family="Helvetica,sans-Serif" font-size="11.00">order_id  </text>
+<text xml:space="preserve" text-anchor="start" x="1115.21" y="-820.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">FK</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-799.1" font-family="Helvetica,sans-Serif" font-size="11.00">rider_id  </text>
+<text xml:space="preserve" text-anchor="start" x="1111.54" y="-799.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">FK (nullable)</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-775.8" font-family="Helvetica,sans-Serif" font-size="11.00">UQ (city_id, order_id)</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-756.7" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">status_rank</text>
+<text xml:space="preserve" text-anchor="start" x="1125.61" y="-756.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1131.72" y="-756.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#e65100">derived</text>
+<text xml:space="preserve" text-anchor="start" x="1068.74" y="-733.4" font-family="Helvetica,sans-Serif" font-size="11.00">status, status_ts</text>
+</g>
+<!-- c_orders&#45;&gt;c_deliveries -->
+<g id="edge6" class="edge">
+<title>c_orders-&gt;c_deliveries</title>
+<path fill="none" stroke="#555555" d="M914.03,-488.43C945.86,-500.13 978.72,-517.97 1000.43,-545 1049.46,-606.02 998.17,-648.12 1033.43,-718 1036.6,-724.27 1040.3,-730.43 1044.37,-736.4"/>
+<polygon fill="#555555" stroke="#555555" points="908.59,-491.79 911.97,-482.38 913.85,-483.06 910.48,-492.47 908.59,-491.79"/>
+<polyline fill="none" stroke="#555555" points="909.34,-486.75 914.05,-488.44"/>
+<polygon fill="#555555" stroke="#555555" points="1049.66,-743.47 1052.06,-754.17 1052.86,-747.74 1055.46,-751.2 1055.46,-751.2 1055.46,-751.2 1052.86,-747.74 1059.26,-748.77 1049.66,-743.47"/>
+<ellipse fill="none" stroke="#555555" cx="1046.24" cy="-738.89" rx="4" ry="4"/>
+</g>
+<!-- v_r -->
+<g id="node13" class="node">
+<title>v_r</title>
+<polygon fill="#ffffff" stroke="none" points="1044.48,-37 1044.48,-145 1198.16,-145 1198.16,-37 1044.48,-37"/>
+<polygon fill="none" stroke="#555555" points="1044.48,-37 1044.48,-145 1198.16,-145 1198.16,-37 1044.48,-37"/>
+<polygon fill="#c62828" stroke="none" points="1045.48,-122.8 1045.48,-144 1197.16,-144 1197.16,-122.8 1045.48,-122.8"/>
+<text xml:space="preserve" text-anchor="start" x="1088.32" y="-131.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">redemptions</text>
+<text xml:space="preserve" text-anchor="start" x="1049.48" y="-109.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">voucher_id</text>
+<text xml:space="preserve" text-anchor="start" x="1108.17" y="-109.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1114.28" y="-109.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1049.48" y="-88.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">redemption_id</text>
+<text xml:space="preserve" text-anchor="start" x="1125.27" y="-88.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1131.38" y="-88.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1049.48" y="-65.4" font-family="Helvetica,sans-Serif" font-size="11.00">city_id, order_id, customer_id</text>
+<text xml:space="preserve" text-anchor="start" x="1049.48" y="-44.2" font-family="Helvetica,sans-Serif" font-size="11.00">redeemed_at</text>
+</g>
+<!-- c_orders&#45;&gt;v_r -->
+<!-- c_delivery_riders -->
+<g id="node7" class="node">
+<title>c_delivery_riders</title>
+<polygon fill="#ffffff" stroke="none" points="762.98,-768.6 762.98,-855.4 872.66,-855.4 872.66,-768.6 762.98,-768.6"/>
+<polygon fill="none" stroke="#555555" points="762.98,-768.6 762.98,-855.4 872.66,-855.4 872.66,-768.6 762.98,-768.6"/>
+<polygon fill="#2e7d32" stroke="none" points="763.98,-833.2 763.98,-854.4 871.66,-854.4 871.66,-833.2 763.98,-833.2"/>
+<text xml:space="preserve" text-anchor="start" x="778.68" y="-841.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">delivery_riders</text>
+<text xml:space="preserve" text-anchor="start" x="767.98" y="-820.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="802.83" y="-820.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="808.94" y="-820.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="767.98" y="-799.1" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">rider_id</text>
+<text xml:space="preserve" text-anchor="start" x="808.33" y="-799.1" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="814.44" y="-799.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="767.98" y="-775.8" font-family="Helvetica,sans-Serif" font-size="11.00">name, phone, status</text>
+</g>
+<!-- c_delivery_riders&#45;&gt;c_deliveries -->
+<g id="edge7" class="edge">
+<title>c_delivery_riders-&gt;c_deliveries</title>
+<path fill="none" stroke="#555555" d="M885.41,-812C929.9,-812 988.78,-812 1036.46,-812"/>
+<polygon fill="#555555" stroke="#555555" points="881.56,-817 881.56,-807 883.56,-807 883.56,-817 881.56,-817"/>
+<polyline fill="none" stroke="#555555" points="880.56,-812 885.56,-812"/>
+<polygon fill="#555555" stroke="#555555" points="1045.46,-812 1055.46,-816.5 1050.8,-812 1055.13,-812 1055.13,-812 1055.13,-812 1050.8,-812 1055.46,-807.5 1045.46,-812"/>
+<ellipse fill="none" stroke="#555555" cx="1039.75" cy="-812" rx="4" ry="4"/>
+</g>
+<!-- c_cc -->
+<g id="node8" class="node">
+<title>c_cc</title>
+<polygon fill="#ffffff" stroke="none" points="227.74,-238 227.74,-346 323.94,-346 323.94,-238 227.74,-238"/>
+<polygon fill="none" stroke="#555555" points="227.74,-238 227.74,-346 323.94,-346 323.94,-238 227.74,-238"/>
+<polygon fill="#6a1b9a" stroke="none" points="228.74,-323.8 228.74,-345 322.94,-345 322.94,-323.8 228.74,-323.8"/>
+<text xml:space="preserve" text-anchor="start" x="236.41" y="-332.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">customer_core</text>
+<text xml:space="preserve" text-anchor="start" x="232.74" y="-310.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="267.59" y="-310.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="273.7" y="-310.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="232.74" y="-289.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">customer_id</text>
+<text xml:space="preserve" text-anchor="start" x="298.15" y="-289.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="304.26" y="-289.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="232.74" y="-266.4" font-family="Helvetica,sans-Serif" font-size="11.00">name</text>
+<text xml:space="preserve" text-anchor="start" x="232.74" y="-245.2" font-family="Helvetica,sans-Serif" font-size="11.00">created_at</text>
+</g>
+<!-- c_cc&#45;&gt;c_orders -->
+<g id="edge8" class="edge">
+<title>c_cc-&gt;c_orders</title>
+<path fill="none" stroke="#555555" d="M336.55,-311.35C426.04,-340.35 596.37,-395.56 708.25,-431.82"/>
+<polygon fill="#555555" stroke="#555555" points="331.25,-314.89 334.33,-305.38 336.23,-305.99 333.15,-315.51 331.25,-314.89"/>
+<polyline fill="none" stroke="#555555" points="331.84,-309.82 336.59,-311.37"/>
+<polygon fill="#555555" stroke="#555555" points="716.88,-434.61 725.01,-441.98 721.96,-436.26 726.08,-437.59 726.08,-437.59 726.08,-437.59 721.96,-436.26 727.78,-433.41 716.88,-434.61"/>
+<ellipse fill="none" stroke="#555555" cx="711.44" cy="-432.85" rx="4" ry="4"/>
+</g>
+<!-- c_ct -->
+<g id="node9" class="node">
+<title>c_ct</title>
+<polygon fill="#ffffff" stroke="none" points="765.44,-238 765.44,-346 870.19,-346 870.19,-238 765.44,-238"/>
+<polygon fill="none" stroke="#555555" points="765.44,-238 765.44,-346 870.19,-346 870.19,-238 765.44,-238"/>
+<polygon fill="#6a1b9a" stroke="none" points="766.44,-323.8 766.44,-345 869.19,-345 869.19,-323.8 766.44,-323.8"/>
+<text xml:space="preserve" text-anchor="start" x="770.44" y="-332.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">customer_contact</text>
+<text xml:space="preserve" text-anchor="start" x="770.44" y="-310.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="805.29" y="-310.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="811.4" y="-310.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="770.44" y="-289.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">customer_id</text>
+<text xml:space="preserve" text-anchor="start" x="835.85" y="-289.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="841.96" y="-289.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="770.44" y="-266.4" font-family="Helvetica,sans-Serif" font-size="11.00">phone</text>
+<text xml:space="preserve" text-anchor="start" x="770.44" y="-245.2" font-family="Helvetica,sans-Serif" font-size="11.00">address</text>
+</g>
+<!-- c_cc&#45;&gt;c_ct -->
+<g id="edge11" class="edge">
+<title>c_cc-&gt;c_ct</title>
+<path fill="none" stroke="#6a1b9a" d="M336.49,-291.69C417.33,-291.32 566.19,-290.79 693.24,-291.2 712.62,-291.26 733.72,-291.38 752.9,-291.51"/>
+<polygon fill="#6a1b9a" stroke="#6a1b9a" points="332.76,-296.71 332.71,-286.71 334.71,-286.7 334.76,-296.7 332.76,-296.71"/>
+<polyline fill="none" stroke="#6a1b9a" points="331.74,-291.71 336.74,-291.69"/>
+<polygon fill="#6a1b9a" stroke="#6a1b9a" points="756.76,-286.53 756.7,-296.53 754.7,-296.52 754.76,-286.52 756.76,-286.53"/>
+<polyline fill="none" stroke="#6a1b9a" points="757.73,-291.54 752.73,-291.51"/>
+<text xml:space="preserve" text-anchor="middle" x="639.46" y="-293.9" font-family="Helvetica,sans-Serif" font-size="9.00">1:1 join on key</text>
+</g>
+<!-- c_mc&#45;&gt;c_order_items -->
+<g id="edge9" class="edge">
+<title>c_mc-&gt;c_order_items</title>
+<path fill="none" stroke="#555555" d="M884.25,-586.05C931.47,-564.44 995.33,-535.21 1044.73,-512.6"/>
+<polygon fill="#555555" stroke="#555555" points="882.82,-592.2 878.66,-583.11 880.48,-582.28 884.64,-591.37 882.82,-592.2"/>
+<polyline fill="none" stroke="#555555" points="879.83,-588.07 884.38,-585.99"/>
+<polygon fill="#555555" stroke="#555555" points="1052.82,-508.9 1063.78,-508.83 1057.67,-506.68 1061.6,-504.87 1061.6,-504.87 1061.6,-504.87 1057.67,-506.68 1060.04,-500.64 1052.82,-508.9"/>
+<ellipse fill="none" stroke="#555555" cx="1047.62" cy="-511.28" rx="4" ry="4"/>
+</g>
+<!-- c_ms -->
+<g id="node11" class="node">
+<title>c_ms</title>
+<polygon fill="#ffffff" stroke="none" points="1080.25,-562 1080.25,-670 1162.39,-670 1162.39,-562 1080.25,-562"/>
+<polygon fill="none" stroke="#555555" points="1080.25,-562 1080.25,-670 1162.39,-670 1162.39,-562 1080.25,-562"/>
+<polygon fill="#6a1b9a" stroke="none" points="1081.25,-647.8 1081.25,-669 1161.39,-669 1161.39,-647.8 1081.25,-647.8"/>
+<text xml:space="preserve" text-anchor="start" x="1089.23" y="-656.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">menu_stock</text>
+<text xml:space="preserve" text-anchor="start" x="1085.25" y="-634.9" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">city_id</text>
+<text xml:space="preserve" text-anchor="start" x="1120.1" y="-634.9" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1126.21" y="-634.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1085.25" y="-613.7" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">item_id</text>
+<text xml:space="preserve" text-anchor="start" x="1123.76" y="-613.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="1129.87" y="-613.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="1085.25" y="-590.4" font-family="Helvetica,sans-Serif" font-size="11.00">stock_qty (hot)</text>
+<text xml:space="preserve" text-anchor="start" x="1085.25" y="-569.2" font-family="Helvetica,sans-Serif" font-size="11.00">version</text>
+</g>
+<!-- c_mc&#45;&gt;c_ms -->
+<g id="edge12" class="edge">
+<title>c_mc-&gt;c_ms</title>
+<path fill="none" stroke="#6a1b9a" d="M884.37,-615.47C918.9,-615.25 961.96,-615.07 1000.43,-615.2 1022.4,-615.27 1046.63,-615.42 1067.52,-615.57"/>
+<polygon fill="#6a1b9a" stroke="#6a1b9a" points="880.8,-620.49 880.74,-610.49 882.74,-610.48 882.8,-620.48 880.8,-620.49"/>
+<polyline fill="none" stroke="#6a1b9a" points="879.77,-615.5 884.77,-615.46"/>
+<polygon fill="#6a1b9a" stroke="#6a1b9a" points="1071.52,-610.6 1071.45,-620.6 1069.45,-620.59 1069.52,-610.59 1071.52,-610.6"/>
+<polyline fill="none" stroke="#6a1b9a" points="1072.48,-615.61 1067.48,-615.57"/>
+<text xml:space="preserve" text-anchor="middle" x="971.41" y="-617.9" font-family="Helvetica,sans-Serif" font-size="9.00">1:1 join on key</text>
+</g>
+<!-- v_v -->
+<g id="node12" class="node">
+<title>v_v</title>
+<polygon fill="#ffffff" stroke="none" points="750.44,-20.4 750.44,-149.6 885.19,-149.6 885.19,-20.4 750.44,-20.4"/>
+<polygon fill="none" stroke="#555555" points="750.44,-20.4 750.44,-149.6 885.19,-149.6 885.19,-20.4 750.44,-20.4"/>
+<polygon fill="#c62828" stroke="none" points="751.44,-127.4 751.44,-148.6 884.19,-148.6 884.19,-127.4 751.44,-127.4"/>
+<text xml:space="preserve" text-anchor="start" x="793.36" y="-135.7" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">vouchers</text>
+<text xml:space="preserve" text-anchor="start" x="755.44" y="-114.5" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">voucher_id</text>
+<text xml:space="preserve" text-anchor="start" x="814.13" y="-114.5" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="820.24" y="-114.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="755.44" y="-91.2" font-family="Helvetica,sans-Serif" font-size="11.00">UQ (voucher_id, code)</text>
+<text xml:space="preserve" text-anchor="start" x="755.44" y="-70" font-family="Helvetica,sans-Serif" font-size="11.00">discount_percent</text>
+<text xml:space="preserve" text-anchor="start" x="755.44" y="-48.8" font-family="Helvetica,sans-Serif" font-size="11.00">max_redemptions</text>
+<text xml:space="preserve" text-anchor="start" x="755.44" y="-29.7" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">redeemed_count</text>
+<text xml:space="preserve" text-anchor="start" x="838" y="-29.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="844.11" y="-29.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#e65100">derived</text>
+</g>
+<!-- v_v&#45;&gt;v_r -->
+<g id="edge10" class="edge">
+<title>v_v-&gt;v_r</title>
+<path fill="none" stroke="#555555" d="M897.85,-86.57C934.37,-87.3 978.21,-88.17 1017.28,-88.95"/>
+<polygon fill="#555555" stroke="#555555" points="893.86,-91.49 894.06,-81.5 896.06,-81.54 895.86,-91.53 893.86,-91.49"/>
+<polyline fill="none" stroke="#555555" points="892.96,-86.48 897.96,-86.58"/>
+<polygon fill="#555555" stroke="#555555" points="1026.28,-89.13 1036.19,-93.83 1031.62,-89.23 1035.95,-89.32 1035.95,-89.32 1035.95,-89.32 1031.62,-89.23 1036.37,-84.83 1026.28,-89.13"/>
+<ellipse fill="none" stroke="#555555" cx="1020.57" cy="-89.01" rx="4" ry="4"/>
+</g>
+<!-- m_t -->
+<g id="node14" class="node">
+<title>m_t</title>
+<polygon fill="#ffffff" stroke="none" points="195.03,-1425.6 195.03,-1618.4 356.65,-1618.4 356.65,-1425.6 195.03,-1425.6"/>
+<polygon fill="none" stroke="#555555" points="195.03,-1425.6 195.03,-1618.4 356.65,-1618.4 356.65,-1425.6 195.03,-1425.6"/>
+<polygon fill="#4e6e2e" stroke="none" points="196.03,-1596.2 196.03,-1617.4 355.65,-1617.4 355.65,-1596.2 196.03,-1596.2"/>
+<text xml:space="preserve" text-anchor="start" x="201.87" y="-1604.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">tracking_events {document}</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1583.3" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">_id (event id / replay key)</text>
+<text xml:space="preserve" text-anchor="start" x="330.86" y="-1583.3" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="336.97" y="-1583.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1560" font-family="Helvetica,sans-Serif" font-size="11.00">deliveryId, cityId, riderId</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1538.8" font-family="Helvetica,sans-Serif" font-size="11.00">type, eventTs, receivedTs, seq</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1517.6" font-family="Helvetica,sans-Serif" font-size="11.00">isLate, isOutOfOrder</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1496.4" font-family="Helvetica,sans-Serif" font-size="11.00">payload { gps, battery, note? }</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1475.2" font-family="Helvetica,sans-Serif" font-size="11.00">idx (deliveryId,eventTs)</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1454" font-family="Helvetica,sans-Serif" font-size="11.00">idx (cityId,receivedTs)</text>
+<text xml:space="preserve" text-anchor="start" x="200.03" y="-1434.9" font-family="Helvetica,sans-Serif" font-size="11.00">(deliveryId, seq)  </text>
+<text xml:space="preserve" text-anchor="start" x="284.4" y="-1434.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">UQ</text>
+</g>
+<!-- m_t&#45;&gt;c_deliveries -->
+<g id="edge13" class="edge">
+<title>m_t-&gt;c_deliveries</title>
+<path fill="none" stroke="#4e6e2e" stroke-dasharray="5,2" d="M364.51,-1497.04C421.21,-1478.42 494.93,-1449.39 552.68,-1410 760.27,-1268.42 950.06,-1039.84 1048.86,-910.13"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="1051.65,-912.25 1054.9,-902.17 1046.07,-908.02 1051.65,-912.25"/>
+<text xml:space="preserve" text-anchor="middle" x="817.82" y="-1282.02" font-family="Helvetica,sans-Serif" font-size="9.00">application-level reference,</text>
+<text xml:space="preserve" text-anchor="middle" x="817.82" y="-1271.22" font-family="Helvetica,sans-Serif" font-size="9.00">not a foreign key</text>
+</g>
+<!-- m_r -->
+<g id="node15" class="node">
+<title>m_r</title>
+<polygon fill="#ffffff" stroke="none" points="190.75,-1244.8 190.75,-1395.2 360.93,-1395.2 360.93,-1244.8 190.75,-1244.8"/>
+<polygon fill="none" stroke="#555555" points="190.75,-1244.8 190.75,-1395.2 360.93,-1395.2 360.93,-1244.8 190.75,-1244.8"/>
+<polygon fill="#4e6e2e" stroke="none" points="191.75,-1373 191.75,-1394.2 359.93,-1394.2 359.93,-1373 191.75,-1373"/>
+<text xml:space="preserve" text-anchor="start" x="223.57" y="-1381.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">reviews {document}</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1360.1" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="11.00">_id</text>
+<text xml:space="preserve" text-anchor="start" x="211.64" y="-1360.1" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="217.75" y="-1360.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#b00020">PK</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1336.8" font-family="Helvetica,sans-Serif" font-size="11.00">orderId, customerId, restaurantId</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1317.7" font-family="Helvetica,sans-Serif" font-style="italic" font-size="11.00">restaurantName, city</text>
+<text xml:space="preserve" text-anchor="start" x="297.23" y="-1317.7" font-family="Helvetica,sans-Serif" font-size="11.00">  </text>
+<text xml:space="preserve" text-anchor="start" x="303.34" y="-1317.7" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#e65100">embedded</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1294.4" font-family="Helvetica,sans-Serif" font-size="11.00">rating, comment, createdAt</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1273.2" font-family="Helvetica,sans-Serif" font-size="11.00">idx restaurantId</text>
+<text xml:space="preserve" text-anchor="start" x="195.75" y="-1254.1" font-family="Helvetica,sans-Serif" font-size="11.00">(orderId, customerId)  </text>
+<text xml:space="preserve" text-anchor="start" x="304.56" y="-1254.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#2e7d32">UQ</text>
+</g>
+<!-- m_r&#45;&gt;c_orders -->
+<g id="edge14" class="edge">
+<title>m_r-&gt;c_orders</title>
+<path fill="none" stroke="#4e6e2e" stroke-dasharray="5,2" d="M368.89,-1312.02C428.91,-1302.08 504.73,-1279.81 552.68,-1230 572.47,-1209.44 686.9,-763.82 693.24,-736 711.64,-655.29 685.94,-622.54 726.95,-545.14"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="729.79,-547.24 731.56,-536.8 723.66,-543.86 729.79,-547.24"/>
+<text xml:space="preserve" text-anchor="middle" x="639.46" y="-1144.76" font-family="Helvetica,sans-Serif" font-size="9.00">application-level reference,</text>
+<text xml:space="preserve" text-anchor="middle" x="639.46" y="-1133.96" font-family="Helvetica,sans-Serif" font-size="9.00">not a foreign key</text>
+</g>
+<!-- m_s -->
+<g id="node16" class="node">
+<title>m_s</title>
+<polygon fill="#ffffff" stroke="none" points="199.3,-1648.8 199.3,-1693.2 352.37,-1693.2 352.37,-1648.8 199.3,-1648.8"/>
+<polygon fill="none" stroke="#555555" points="199.3,-1648.8 199.3,-1693.2 352.37,-1693.2 352.37,-1648.8 199.3,-1648.8"/>
+<polygon fill="#4e6e2e" stroke="none" points="200.3,-1671 200.3,-1692.2 351.37,-1692.2 351.37,-1671 200.3,-1671"/>
+<text xml:space="preserve" text-anchor="start" x="238.24" y="-1679.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="white">ingestor_state</text>
+<text xml:space="preserve" text-anchor="start" x="204.3" y="-1656" font-family="Helvetica,sans-Serif" font-size="11.00">change-stream resume token</text>
+</g>
+<!-- m_s&#45;&gt;c_deliveries -->
+<g id="edge15" class="edge">
+<title>m_s-&gt;c_deliveries</title>
+<path fill="none" stroke="#4e6e2e" stroke-dasharray="1,5" d="M360.3,-1672.63C417.09,-1670.66 492.54,-1661.88 552.68,-1633 749.56,-1538.46 783.91,-1473.76 909.39,-1295 993.97,-1174.51 1055.55,-1014.7 1089.63,-912.58"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="1092.96,-913.68 1092.77,-903.09 1086.31,-911.48 1092.96,-913.68"/>
+<text xml:space="preserve" text-anchor="middle" x="817.82" y="-1527.36" font-family="Helvetica,sans-Serif" font-size="9.00">change stream → status projection</text>
+</g>
+<!-- note -->
+<g id="node17" class="node">
+<title>note</title>
+<polygon fill="none" stroke="#999999" points="101.7,-1748.6 101.7,-1837.4 449.98,-1837.4 449.98,-1748.6 101.7,-1748.6"/>
+<text xml:space="preserve" text-anchor="start" x="107.7" y="-1822.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Notes</text>
+<text xml:space="preserve" text-anchor="start" x="107.7" y="-1799.2" font-family="Helvetica,sans-Serif" font-size="11.00">No FK between orders and redemptions (different colocation groups)</text>
+<text xml:space="preserve" text-anchor="start" x="107.7" y="-1778" font-family="Helvetica,sans-Serif" font-size="11.00">All city-table FKs include city_id → a child cannot point to another city</text>
+<text xml:space="preserve" text-anchor="start" x="107.7" y="-1756.8" font-family="Helvetica,sans-Serif" font-size="11.00">vouchers.code uniqueness enforced by application validation</text>
+</g>
+</g>
+</svg>

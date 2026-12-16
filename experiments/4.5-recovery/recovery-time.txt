@@ -1,0 +1,1 @@
+Measured restore startup time: 241 seconds

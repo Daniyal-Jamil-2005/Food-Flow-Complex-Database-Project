@@ -1,0 +1,52 @@
+           check_name           | source_rows | reconstructed_rows 
+--------------------------------+-------------+--------------------
+ orders horizontal completeness |      150000 |             150000
+(1 row)
+
+           check_name           | duplicate_city_order_keys 
+--------------------------------+---------------------------
+ orders horizontal disjointness |                         0
+(1 row)
+
+              check_name              | mismatched_rows 
+--------------------------------------+-----------------
+ order_items derived city correctness |               0
+(1 row)
+
+           check_name           | source_rows | core_rows | contact_rows 
+--------------------------------+-------------+-----------+--------------
+ customer vertical completeness |       50000 |     50000 |        50000
+(1 row)
+
+            check_name            | exact_reconstructed_rows 
+----------------------------------+--------------------------
+ customer vertical reconstruction |                    50000
+(1 row)
+
+             check_name             | non_key_shared_columns 
+------------------------------------+------------------------
+ customer vertical disjoint columns |                      0
+(1 row)
+
+         check_name         | source_rows | catalog_rows | stock_rows 
+----------------------------+-------------+--------------+------------
+ menu vertical completeness |       30000 |        30000 |      30000
+(1 row)
+
+          check_name          | exact_reconstructed_rows 
+------------------------------+--------------------------
+ menu vertical reconstruction |                    30000
+(1 row)
+
+           check_name           | non_key_shared_columns 
+--------------------------------+------------------------
+ menu vertical disjoint columns |                      0
+(1 row)
+
+   city    | allocated_site | customer_rows 
+-----------+----------------+---------------
+ Islamabad | w-isb          |         12500
+ Karachi   | w-khi          |         17500
+ Lahore    | w-lhr          |         20000
+(3 rows)
+

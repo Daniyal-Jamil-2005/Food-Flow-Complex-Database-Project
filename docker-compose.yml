@@ -1,0 +1,216 @@
+name: foodflow
+
+x-citus: &citus
+  image: citusdata/citus:14.2.0-pg17
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: foodflow
+    POSTGRES_DB: ff_dist
+    POSTGRES_HOST_AUTH_METHOD: trust
+  command: >
+    postgres -c wal_level=logical -c max_wal_senders=10
+    -c max_replication_slots=10 -c shared_buffers=128MB -c max_connections=200
+    -c hot_standby=on
+  mem_limit: 768m
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d ff_dist"]
+    interval: 5s
+    timeout: 3s
+    retries: 30
+
+services:
+  pg-core:
+    image: postgres:17
+    container_name: pg-core
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: foodflow
+      POSTGRES_DB: ff_core
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: >
+      postgres -c wal_level=logical -c max_wal_senders=10
+      -c max_replication_slots=10 -c shared_buffers=128MB -c max_connections=200
+      -c archive_mode=on -c archive_timeout=60
+      -c archive_command='test ! -f /archive/%f && cp %p /archive/%f'
+    ports: ["127.0.0.1:5440:5432"]
+    volumes:
+      - core-data:/var/lib/postgresql/data
+      - core-archive:/archive
+      - ./sql:/sql:ro
+      - ./data/generated:/data/generated:ro
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ff_core"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  pg-restore:
+    image: postgres:17
+    container_name: pg-restore
+    profiles: ["recovery"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: foodflow
+      POSTGRES_DB: ff_core
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: postgres -c shared_buffers=128MB -c max_connections=200
+    ports: ["127.0.0.1:5441:5432"]
+    volumes:
+      - restore-data:/var/lib/postgresql/data
+      - core-archive:/archive
+    mem_limit: 512m
+
+  coord-hq:
+    <<: *citus
+    container_name: coord-hq
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - coord-data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+      - ./data/generated:/data/generated:ro
+      - ./config:/config:ro
+    depends_on:
+      w-lhr:
+        condition: service_healthy
+      w-khi:
+        condition: service_healthy
+      w-isb:
+        condition: service_healthy
+
+  w-lhr:
+    <<: *citus
+    container_name: w-lhr
+    ports: ["127.0.0.1:5434:5432"]
+    volumes:
+      - w-lhr-data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+      - ./config/postgres/initdb:/docker-entrypoint-initdb.d:ro
+
+  w-khi:
+    <<: *citus
+    container_name: w-khi
+    ports: ["127.0.0.1:5435:5432"]
+    volumes:
+      - w-khi-data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+
+  w-isb:
+    <<: *citus
+    container_name: w-isb
+    ports: ["127.0.0.1:5436:5432"]
+    volumes:
+      - w-isb-data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+
+  w-lhr-sb:
+    <<: *citus
+    container_name: w-lhr-sb
+    command: ["bash", "/config/postgres/standby-entrypoint.sh"]
+    ports: ["127.0.0.1:5437:5432"]
+    volumes:
+      - w-lhr-sb-data:/var/lib/postgresql/data
+      - ./config:/config:ro
+    depends_on:
+      w-lhr:
+        condition: service_healthy
+
+  mongo-lhr:
+    image: mongo:8
+    container_name: mongo-lhr
+    command: ["mongod", "--replSet", "rs0", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27017:27017"]
+    volumes:
+      - mongo-lhr-data:/data/db
+      - ./config:/config:ro
+      - ./data/generated:/data/generated:ro
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongo-khi:
+    image: mongo:8
+    container_name: mongo-khi
+    command: ["mongod", "--replSet", "rs0", "--port", "27018", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27018:27018"]
+    volumes:
+      - mongo-khi-data:/data/db
+      - ./config:/config:ro
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --port 27018 --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongo-isb:
+    image: mongo:8
+    container_name: mongo-isb
+    command: ["mongod", "--replSet", "rs0", "--port", "27019", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27019:27019"]
+    volumes:
+      - mongo-isb-data:/data/db
+      - ./config:/config:ro
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --port 27019 --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    image: node:24-alpine
+    container_name: foodflow-api
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && node server.js"
+    environment:
+      PORT: 8080
+      PGHOST: coord-hq
+      PGPORT: 5432
+      PGDATABASE: ff_dist
+      PGUSER: postgres
+      PGPASSWORD: foodflow
+      PG_ISOLATION: ${PG_ISOLATION:-read committed}
+      MONGO_URI: mongodb://mongo-lhr:27017,mongo-khi:27018,mongo-isb:27019/ff_events?replicaSet=rs0
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./api:/app:ro
+      - api-node-modules:/app/node_modules
+    depends_on:
+      coord-hq:
+        condition: service_healthy
+      mongo-lhr:
+        condition: service_healthy
+      mongo-khi:
+        condition: service_healthy
+      mongo-isb:
+        condition: service_healthy
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health | grep -q '\"status\":\"ok\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  api-node-modules:
+  restore-data:
+  core-data:
+  core-archive:
+  coord-data:
+  w-lhr-data:
+  w-khi-data:
+  w-isb-data:
+  w-lhr-sb-data:
+  mongo-lhr-data:
+  mongo-khi-data:
+  mongo-isb-data:

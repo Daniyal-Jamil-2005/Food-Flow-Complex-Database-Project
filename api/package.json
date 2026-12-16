@@ -1,0 +1,16 @@
+{
+  "name": "foodflow-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "scenario": "node scenario.js",
+    "load": "node load.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.20.0",
+    "pg": "^8.16.3"
+  }
+}

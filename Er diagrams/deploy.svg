@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1095pt" height="723pt" viewBox="0.00 0.00 1095.00 723.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 694.6)">
+<title>D</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-694.6 1066.66,-694.6 1066.66,28.8 -28.8,28.8"/>
+<text xml:space="preserve" text-anchor="middle" x="518.93" y="-643.8" font-family="Helvetica,sans-Serif" font-size="20.00">Figure 5 — Deployment architecture (client–server, 3 sites, Citus sharding + MongoDB replica set)</text>
+<g id="clust1" class="cluster">
+<title>cluster_clients</title>
+<path fill="#eceff1" stroke="#607d8b" d="M335.53,-541.8C335.53,-541.8 639.53,-541.8 639.53,-541.8 645.53,-541.8 651.53,-547.8 651.53,-553.8 651.53,-553.8 651.53,-613.8 651.53,-613.8 651.53,-619.8 645.53,-625.8 639.53,-625.8 639.53,-625.8 335.53,-625.8 335.53,-625.8 329.53,-625.8 323.53,-619.8 323.53,-613.8 323.53,-613.8 323.53,-553.8 323.53,-553.8 323.53,-547.8 329.53,-541.8 335.53,-541.8"/>
+<text xml:space="preserve" text-anchor="start" x="441.41" y="-604.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00">Client tier</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_lhr</title>
+<path fill="#ffebee" stroke="#c62828" d="M388.53,-136.8C388.53,-136.8 760.53,-136.8 760.53,-136.8 766.53,-136.8 772.53,-142.8 772.53,-148.8 772.53,-148.8 772.53,-235.8 772.53,-235.8 772.53,-241.8 766.53,-247.8 760.53,-247.8 760.53,-247.8 388.53,-247.8 388.53,-247.8 382.53,-247.8 376.53,-241.8 376.53,-235.8 376.53,-235.8 376.53,-148.8 376.53,-148.8 376.53,-142.8 382.53,-136.8 388.53,-136.8"/>
+<text xml:space="preserve" text-anchor="start" x="486.75" y="-226.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00">Site: Lahore (LHR)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_khi</title>
+<path fill="#e8f5e9" stroke="#2e7d32" d="M443.53,-8C443.53,-8 767.53,-8 767.53,-8 773.53,-8 779.53,-14 779.53,-20 779.53,-20 779.53,-85 779.53,-85 779.53,-91 773.53,-97 767.53,-97 767.53,-97 443.53,-97 443.53,-97 437.53,-97 431.53,-91 431.53,-85 431.53,-85 431.53,-20 431.53,-20 431.53,-14 437.53,-8 443.53,-8"/>
+<text xml:space="preserve" text-anchor="start" x="517.73" y="-76" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00">Site: Karachi (KHI)</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_isb</title>
+<path fill="#e3f2fd" stroke="#1565c0" d="M20.53,-8C20.53,-8 344.53,-8 344.53,-8 350.53,-8 356.53,-14 356.53,-20 356.53,-20 356.53,-85 356.53,-85 356.53,-91 350.53,-97 344.53,-97 344.53,-97 20.53,-97 20.53,-97 14.53,-97 8.53,-91 8.53,-85 8.53,-85 8.53,-20 8.53,-20 8.53,-14 14.53,-8 20.53,-8"/>
+<text xml:space="preserve" text-anchor="start" x="83.06" y="-76" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="20.00">Site: Islamabad (ISB)</text>
+</g>
+<!-- cust -->
+<g id="node1" class="node">
+<title>cust</title>
+<path fill="white" stroke="#555555" d="M405.07,-585.8C405.07,-585.8 343.98,-585.8 343.98,-585.8 337.98,-585.8 331.98,-579.8 331.98,-573.8 331.98,-573.8 331.98,-561.8 331.98,-561.8 331.98,-555.8 337.98,-549.8 343.98,-549.8 343.98,-549.8 405.07,-549.8 405.07,-549.8 411.07,-549.8 417.07,-555.8 417.07,-561.8 417.07,-561.8 417.07,-573.8 417.07,-573.8 417.07,-579.8 411.07,-585.8 405.07,-585.8"/>
+<text xml:space="preserve" text-anchor="middle" x="374.53" y="-564.5" font-family="Helvetica,sans-Serif" font-size="11.00">Customer app</text>
+</g>
+<!-- api -->
+<g id="node4" class="node">
+<title>api</title>
+<path fill="#cfd8dc" stroke="#555555" d="M616.14,-485C616.14,-485 364.91,-485 364.91,-485 358.91,-485 352.91,-479 352.91,-473 352.91,-473 352.91,-461 352.91,-461 352.91,-455 358.91,-449 364.91,-449 364.91,-449 616.14,-449 616.14,-449 622.14,-449 628.14,-455 628.14,-461 628.14,-461 628.14,-473 628.14,-473 628.14,-479 622.14,-485 616.14,-485"/>
+<text xml:space="preserve" text-anchor="middle" x="490.53" y="-470.3" font-family="Helvetica,sans-Serif" font-size="11.00">Application / API servers  (stateless)</text>
+<text xml:space="preserve" text-anchor="middle" x="490.53" y="-457.1" font-family="Helvetica,sans-Serif" font-size="11.00">idempotency keys · retries · voucher-code validation</text>
+</g>
+<!-- cust&#45;&gt;api -->
+<g id="edge1" class="edge">
+<title>cust-&gt;api</title>
+<path fill="none" stroke="#444444" d="M395,-549.36C413.47,-533.63 440.84,-510.32 461.55,-492.68"/>
+<polygon fill="#444444" stroke="#444444" points="463.76,-495.39 469.11,-486.24 459.22,-490.06 463.76,-495.39"/>
+</g>
+<!-- rider -->
+<g id="node2" class="node">
+<title>rider</title>
+<path fill="white" stroke="#555555" d="M519.54,-585.8C519.54,-585.8 461.51,-585.8 461.51,-585.8 455.51,-585.8 449.51,-579.8 449.51,-573.8 449.51,-573.8 449.51,-561.8 449.51,-561.8 449.51,-555.8 455.51,-549.8 461.51,-549.8 461.51,-549.8 519.54,-549.8 519.54,-549.8 525.54,-549.8 531.54,-555.8 531.54,-561.8 531.54,-561.8 531.54,-573.8 531.54,-573.8 531.54,-579.8 525.54,-585.8 519.54,-585.8"/>
+<text xml:space="preserve" text-anchor="middle" x="490.53" y="-571.1" font-family="Helvetica,sans-Serif" font-size="11.00">Rider app</text>
+<text xml:space="preserve" text-anchor="middle" x="490.53" y="-557.9" font-family="Helvetica,sans-Serif" font-size="11.00">(GPS events)</text>
+</g>
+<!-- rider&#45;&gt;api -->
+<g id="edge2" class="edge">
+<title>rider-&gt;api</title>
+<path fill="none" stroke="#444444" d="M490.53,-549.59C490.53,-534.95 490.53,-513.62 490.53,-496.44"/>
+<polygon fill="#444444" stroke="#444444" points="494.03,-496.86 490.53,-486.86 487.03,-496.86 494.03,-496.86"/>
+</g>
+<!-- mgmt -->
+<g id="node3" class="node">
+<title>mgmt</title>
+<path fill="white" stroke="#555555" d="M631.63,-585.8C631.63,-585.8 575.42,-585.8 575.42,-585.8 569.42,-585.8 563.42,-579.8 563.42,-573.8 563.42,-573.8 563.42,-561.8 563.42,-561.8 563.42,-555.8 569.42,-549.8 575.42,-549.8 575.42,-549.8 631.63,-549.8 631.63,-549.8 637.63,-549.8 643.63,-555.8 643.63,-561.8 643.63,-561.8 643.63,-573.8 643.63,-573.8 643.63,-579.8 637.63,-585.8 631.63,-585.8"/>
+<text xml:space="preserve" text-anchor="middle" x="603.53" y="-571.1" font-family="Helvetica,sans-Serif" font-size="11.00">Management</text>
+<text xml:space="preserve" text-anchor="middle" x="603.53" y="-557.9" font-family="Helvetica,sans-Serif" font-size="11.00">reports</text>
+</g>
+<!-- mgmt&#45;&gt;api -->
+<g id="edge3" class="edge">
+<title>mgmt-&gt;api</title>
+<path fill="none" stroke="#444444" d="M583.58,-549.36C565.59,-533.63 538.93,-510.32 518.75,-492.68"/>
+<polygon fill="#444444" stroke="#444444" points="521.24,-490.21 511.41,-486.26 516.63,-495.48 521.24,-490.21"/>
+</g>
+<!-- coord -->
+<g id="node5" class="node">
+<title>coord</title>
+<path fill="#fff8e1" stroke="#e65100" d="M567.09,-369.4C567.09,-369.4 413.96,-369.4 413.96,-369.4 407.96,-369.4 401.96,-363.4 401.96,-357.4 401.96,-357.4 401.96,-318.4 401.96,-318.4 401.96,-312.4 407.96,-306.4 413.96,-306.4 413.96,-306.4 567.09,-306.4 567.09,-306.4 573.09,-306.4 579.09,-312.4 579.09,-318.4 579.09,-318.4 579.09,-357.4 579.09,-357.4 579.09,-363.4 573.09,-369.4 567.09,-369.4"/>
+<text xml:space="preserve" text-anchor="start" x="444.69" y="-356.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Citus coordinator</text>
+<text xml:space="preserve" text-anchor="start" x="414.41" y="-345.5" font-family="Helvetica,sans-Serif" font-size="11.00">metadata: shard → worker map</text>
+<text xml:space="preserve" text-anchor="start" x="431.22" y="-334.5" font-family="Helvetica,sans-Serif" font-size="11.00">routes queries by city_id</text>
+<text xml:space="preserve" text-anchor="start" x="415.03" y="-323.5" font-family="Helvetica,sans-Serif" font-size="11.00">runs 2PC for multi-shard writes</text>
+<text xml:space="preserve" text-anchor="start" x="409.96" y="-312.5" font-family="Helvetica,sans-Serif" font-size="11.00">national reports = parallel fan-out</text>
+</g>
+<!-- api&#45;&gt;coord -->
+<g id="edge4" class="edge">
+<title>api-&gt;coord</title>
+<path fill="none" stroke="#444444" d="M490.53,-448.59C490.53,-431.26 490.53,-403.99 490.53,-380.98"/>
+<polygon fill="#444444" stroke="#444444" points="494.03,-381.27 490.53,-371.27 487.03,-381.27 494.03,-381.27"/>
+<text xml:space="preserve" text-anchor="middle" x="538.29" y="-411.9" font-family="Helvetica,sans-Serif" font-size="9.00">SQL (orders, payments,</text>
+<text xml:space="preserve" text-anchor="middle" x="538.29" y="-401.1" font-family="Helvetica,sans-Serif" font-size="9.00">stock, vouchers)</text>
+</g>
+<!-- ml -->
+<g id="node7" class="node">
+<title>ml</title>
+<path fill="#f1f8e9" stroke="#4e6e2e" d="M752.85,-194.3C752.85,-194.3 672.21,-194.3 672.21,-194.3 666.21,-194.3 660.21,-188.3 660.21,-182.3 660.21,-182.3 660.21,-170.3 660.21,-170.3 660.21,-164.3 666.21,-158.3 672.21,-158.3 672.21,-158.3 752.85,-158.3 752.85,-158.3 758.85,-158.3 764.85,-164.3 764.85,-170.3 764.85,-170.3 764.85,-182.3 764.85,-182.3 764.85,-188.3 758.85,-194.3 752.85,-194.3"/>
+<text xml:space="preserve" text-anchor="middle" x="712.53" y="-179.6" font-family="Helvetica,sans-Serif" font-size="11.00">MongoDB primary</text>
+<text xml:space="preserve" text-anchor="middle" x="712.53" y="-166.4" font-family="Helvetica,sans-Serif" font-size="11.00">ff_events</text>
+</g>
+<!-- api&#45;&gt;ml -->
+<g id="edge11" class="edge">
+<title>api-&gt;ml</title>
+<path fill="none" stroke="#4e6e2e" d="M549.14,-448.5C565.27,-441.58 581.81,-432.27 594.53,-420 658.37,-358.42 692.32,-255.19 705.67,-205.58"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="708.98,-206.76 708.11,-196.2 702.21,-205 708.98,-206.76"/>
+<text xml:space="preserve" text-anchor="middle" x="700.09" y="-340.6" font-family="Helvetica,sans-Serif" font-size="9.00">tracking events,</text>
+<text xml:space="preserve" text-anchor="middle" x="700.09" y="-329.8" font-family="Helvetica,sans-Serif" font-size="9.00">reviews (writes)</text>
+</g>
+<!-- core -->
+<g id="node13" class="node">
+<title>core</title>
+<path fill="#f5f5f5" stroke="#9e9e9e" stroke-dasharray="5,2" d="M358.07,-358.4C358.07,-358.4 178.98,-358.4 178.98,-358.4 172.98,-358.4 166.98,-352.4 166.98,-346.4 166.98,-346.4 166.98,-329.4 166.98,-329.4 166.98,-323.4 172.98,-317.4 178.98,-317.4 178.98,-317.4 358.07,-317.4 358.07,-317.4 364.07,-317.4 370.07,-323.4 370.07,-329.4 370.07,-329.4 370.07,-346.4 370.07,-346.4 370.07,-352.4 364.07,-358.4 358.07,-358.4"/>
+<text xml:space="preserve" text-anchor="start" x="182.62" y="-345.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">ff_core</text>
+<text xml:space="preserve" text-anchor="start" x="219.3" y="-345.5" font-family="Helvetica,sans-Serif" font-size="11.00"> — single-node PostgreSQL</text>
+<text xml:space="preserve" text-anchor="start" x="193.93" y="-334.5" font-family="Helvetica,sans-Serif" font-size="11.00">(normalized schema; indexing,</text>
+<text xml:space="preserve" text-anchor="start" x="174.98" y="-323.5" font-family="Helvetica,sans-Serif" font-size="11.00">transaction and recovery experiments)</text>
+</g>
+<!-- api&#45;&gt;core -->
+<g id="edge16" class="edge">
+<title>api-&gt;core</title>
+<path fill="none" stroke="#444444" stroke-dasharray="1,5" d="M460.12,-448.59C422.11,-426.83 356.75,-389.41 313.09,-364.41"/>
+<polygon fill="#444444" stroke="#444444" points="315.03,-361.49 304.62,-359.56 311.56,-367.57 315.03,-361.49"/>
+<text xml:space="preserve" text-anchor="middle" x="432.46" y="-406.5" font-family="Helvetica,sans-Serif" font-size="9.00">lab / baseline</text>
+</g>
+<!-- wl -->
+<g id="node6" class="node">
+<title>wl</title>
+<path fill="white" stroke="#555555" d="M616.54,-207.8C616.54,-207.8 396.51,-207.8 396.51,-207.8 390.51,-207.8 384.51,-201.8 384.51,-195.8 384.51,-195.8 384.51,-156.8 384.51,-156.8 384.51,-150.8 390.51,-144.8 396.51,-144.8 396.51,-144.8 616.54,-144.8 616.54,-144.8 622.54,-144.8 628.54,-150.8 628.54,-156.8 628.54,-156.8 628.54,-195.8 628.54,-195.8 628.54,-201.8 622.54,-207.8 616.54,-207.8"/>
+<text xml:space="preserve" text-anchor="start" x="460.38" y="-194.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Citus worker LHR</text>
+<text xml:space="preserve" text-anchor="start" x="424.91" y="-183.9" font-family="Helvetica,sans-Serif" font-size="11.00">Lahore city shards (orders, items,</text>
+<text xml:space="preserve" text-anchor="start" x="392.51" y="-172.9" font-family="Helvetica,sans-Serif" font-size="11.00">payments, deliveries, riders, customers, menu)</text>
+<text xml:space="preserve" text-anchor="start" x="413.47" y="-161.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#c62828">vouchers + redemptions (LHR only)</text>
+<text xml:space="preserve" text-anchor="start" x="423.99" y="-150.9" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">reference copy: cities, restaurants</text>
+</g>
+<!-- coord&#45;&gt;wl -->
+<g id="edge5" class="edge">
+<title>coord-&gt;wl</title>
+<path fill="none" stroke="#444444" d="M495.67,-306.08C497.07,-296.87 498.49,-286.75 499.53,-277.4 501.63,-258.37 503.21,-237.22 504.34,-219.29"/>
+<polygon fill="#444444" stroke="#444444" points="507.82,-219.73 504.93,-209.54 500.83,-219.31 507.82,-219.73"/>
+<text xml:space="preserve" text-anchor="middle" x="536.56" y="-269.3" font-family="Helvetica,sans-Serif" font-size="9.00">city_id = LHR</text>
+<text xml:space="preserve" text-anchor="middle" x="536.56" y="-258.5" font-family="Helvetica,sans-Serif" font-size="9.00">+ all voucher txns</text>
+</g>
+<!-- coord&#45;&gt;wl -->
+<g id="edge8" class="edge">
+<title>coord-&gt;wl</title>
+<path fill="none" stroke="#1565c0" stroke-dasharray="5,2" d="M430.8,-305.99C412.96,-292.34 400.31,-275.02 409.48,-255.8 416.98,-240.08 429.34,-226.49 442.77,-215.24"/>
+<polygon fill="#1565c0" stroke="#1565c0" points="444.84,-218.07 450.52,-209.13 440.5,-212.58 444.84,-218.07"/>
+<text xml:space="preserve" text-anchor="middle" x="450.5" y="-263.9" font-family="Helvetica,sans-Serif" font-size="9.00">reference-table copy</text>
+</g>
+<!-- wk -->
+<g id="node8" class="node">
+<title>wk</title>
+<path fill="white" stroke="#555555" d="M609.06,-57C609.06,-57 451.99,-57 451.99,-57 445.99,-57 439.99,-51 439.99,-45 439.99,-45 439.99,-28 439.99,-28 439.99,-22 445.99,-16 451.99,-16 451.99,-16 609.06,-16 609.06,-16 615.06,-16 621.06,-22 621.06,-28 621.06,-28 621.06,-45 621.06,-45 621.06,-51 615.06,-57 609.06,-57"/>
+<text xml:space="preserve" text-anchor="start" x="486.21" y="-44.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Citus worker KHI</text>
+<text xml:space="preserve" text-anchor="start" x="484.06" y="-33.1" font-family="Helvetica,sans-Serif" font-size="11.00">Karachi city shards</text>
+<text xml:space="preserve" text-anchor="start" x="447.99" y="-22.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">reference copy: cities, restaurants</text>
+</g>
+<!-- coord&#45;&gt;wk -->
+<g id="edge6" class="edge">
+<title>coord-&gt;wk</title>
+<path fill="none" stroke="#444444" d="M579.39,-321.16C655.14,-305.76 755.61,-279.97 780.53,-247.8 819.43,-197.58 830.22,-151.11 786.53,-105 775.12,-92.97 653.46,-101.59 637.53,-97 612.71,-89.85 587.36,-76.09 567.56,-63.6"/>
+<polygon fill="#444444" stroke="#444444" points="569.59,-60.75 559.3,-58.24 565.78,-66.62 569.59,-60.75"/>
+<text xml:space="preserve" text-anchor="middle" x="840.2" y="-173.6" font-family="Helvetica,sans-Serif" font-size="9.00">city_id = KHI</text>
+</g>
+<!-- coord&#45;&gt;wk -->
+<g id="edge9" class="edge">
+<title>coord-&gt;wk</title>
+<path fill="none" stroke="#1565c0" stroke-dasharray="5,2" d="M401.73,-308.97C353.25,-291.73 300.32,-268.94 286.48,-247.8 259.46,-206.52 258.94,-177.73 286.48,-136.8 296.87,-121.35 392.73,-85.4 461.16,-61.26"/>
+<polygon fill="#1565c0" stroke="#1565c0" points="462.19,-64.61 470.46,-58 459.87,-58.01 462.19,-64.61"/>
+<text xml:space="preserve" text-anchor="middle" x="327.5" y="-173.6" font-family="Helvetica,sans-Serif" font-size="9.00">reference-table copy</text>
+</g>
+<!-- wi -->
+<g id="node10" class="node">
+<title>wi</title>
+<path fill="white" stroke="#555555" d="M186.06,-57C186.06,-57 28.99,-57 28.99,-57 22.99,-57 16.99,-51 16.99,-45 16.99,-45 16.99,-28 16.99,-28 16.99,-22 22.99,-16 28.99,-16 28.99,-16 186.06,-16 186.06,-16 192.06,-16 198.06,-22 198.06,-28 198.06,-28 198.06,-45 198.06,-45 198.06,-51 192.06,-57 186.06,-57"/>
+<text xml:space="preserve" text-anchor="start" x="63.51" y="-44.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00">Citus worker ISB</text>
+<text xml:space="preserve" text-anchor="start" x="54.34" y="-33.1" font-family="Helvetica,sans-Serif" font-size="11.00">Islamabad city shards</text>
+<text xml:space="preserve" text-anchor="start" x="24.99" y="-22.1" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#1565c0">reference copy: cities, restaurants</text>
+</g>
+<!-- coord&#45;&gt;wi -->
+<g id="edge7" class="edge">
+<title>coord-&gt;wi</title>
+<path fill="none" stroke="#444444" d="M401.73,-309.65C396.61,-308.46 391.51,-307.36 386.53,-306.4 304.94,-290.69 62.27,-317.64 17.25,-247.8 -9.47,-206.33 -0.54,-182.81 17.25,-136.8 28.3,-108.22 51.83,-82.79 72.1,-64.82"/>
+<polygon fill="#444444" stroke="#444444" points="74.35,-67.5 79.68,-58.34 69.8,-62.18 74.35,-67.5"/>
+<text xml:space="preserve" text-anchor="middle" x="42.39" y="-173.6" font-family="Helvetica,sans-Serif" font-size="9.00">city_id = ISB</text>
+</g>
+<!-- coord&#45;&gt;wi -->
+<g id="edge10" class="edge">
+<title>coord-&gt;wi</title>
+<path fill="none" stroke="#1565c0" stroke-dasharray="5,2" d="M401.51,-310.58C396.45,-309.15 391.42,-307.75 386.53,-306.4 285.85,-278.68 232.39,-322.08 158.99,-247.8 111.22,-199.45 105.26,-114.47 105.88,-68.73"/>
+<polygon fill="#1565c0" stroke="#1565c0" points="109.37,-69.07 106.13,-58.98 102.37,-68.89 109.37,-69.07"/>
+<text xml:space="preserve" text-anchor="middle" x="208.26" y="-184.4" font-family="Helvetica,sans-Serif" font-size="9.00">reference-table copy</text>
+<text xml:space="preserve" text-anchor="middle" x="208.26" y="-173.6" font-family="Helvetica,sans-Serif" font-size="9.00">(coordinator writes every</text>
+<text xml:space="preserve" text-anchor="middle" x="208.26" y="-162.8" font-family="Helvetica,sans-Serif" font-size="9.00">replica in one 2PC txn)</text>
+</g>
+<!-- mk -->
+<g id="node9" class="node">
+<title>mk</title>
+<path fill="#f1f8e9" stroke="#4e6e2e" d="M759.89,-54.5C759.89,-54.5 665.16,-54.5 665.16,-54.5 659.16,-54.5 653.16,-48.5 653.16,-42.5 653.16,-42.5 653.16,-30.5 653.16,-30.5 653.16,-24.5 659.16,-18.5 665.16,-18.5 665.16,-18.5 759.89,-18.5 759.89,-18.5 765.89,-18.5 771.89,-24.5 771.89,-30.5 771.89,-30.5 771.89,-42.5 771.89,-42.5 771.89,-48.5 765.89,-54.5 759.89,-54.5"/>
+<text xml:space="preserve" text-anchor="middle" x="712.53" y="-33.2" font-family="Helvetica,sans-Serif" font-size="11.00">MongoDB secondary</text>
+</g>
+<!-- ml&#45;&gt;mk -->
+<g id="edge12" class="edge">
+<title>ml-&gt;mk</title>
+<path fill="none" stroke="#4e6e2e" stroke-dasharray="5,2" d="M712.53,-157.85C712.53,-134.76 712.53,-93.76 712.53,-66.11"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="716.03,-66.32 712.53,-56.32 709.03,-66.32 716.03,-66.32"/>
+<text xml:space="preserve" text-anchor="middle" x="745.3" y="-107.7" font-family="Helvetica,sans-Serif" font-size="9.00">oplog replication</text>
+</g>
+<!-- mi -->
+<g id="node11" class="node">
+<title>mi</title>
+<path fill="#f1f8e9" stroke="#4e6e2e" d="M336.89,-54.5C336.89,-54.5 242.16,-54.5 242.16,-54.5 236.16,-54.5 230.16,-48.5 230.16,-42.5 230.16,-42.5 230.16,-30.5 230.16,-30.5 230.16,-24.5 236.16,-18.5 242.16,-18.5 242.16,-18.5 336.89,-18.5 336.89,-18.5 342.89,-18.5 348.89,-24.5 348.89,-30.5 348.89,-30.5 348.89,-42.5 348.89,-42.5 348.89,-48.5 342.89,-54.5 336.89,-54.5"/>
+<text xml:space="preserve" text-anchor="middle" x="289.53" y="-33.2" font-family="Helvetica,sans-Serif" font-size="11.00">MongoDB secondary</text>
+</g>
+<!-- ml&#45;&gt;mi -->
+<g id="edge13" class="edge">
+<title>ml-&gt;mi</title>
+<path fill="none" stroke="#4e6e2e" stroke-dasharray="5,2" d="M686.72,-157.95C674.41,-150.41 659.2,-142.1 644.53,-136.8 550.66,-102.89 518.93,-126.31 423.53,-97 392.3,-87.41 358.71,-72.48 332.97,-59.98"/>
+<polygon fill="#4e6e2e" stroke="#4e6e2e" points="334.68,-56.92 324.17,-55.64 331.59,-63.2 334.68,-56.92"/>
+<text xml:space="preserve" text-anchor="middle" x="574.96" y="-107.7" font-family="Helvetica,sans-Serif" font-size="9.00">oplog replication</text>
+</g>
+<!-- ing -->
+<g id="node12" class="node">
+<title>ing</title>
+<path fill="#cfd8dc" stroke="#555555" d="M890.6,-485C890.6,-485 730.45,-485 730.45,-485 724.45,-485 718.45,-479 718.45,-473 718.45,-473 718.45,-461 718.45,-461 718.45,-455 724.45,-449 730.45,-449 730.45,-449 890.6,-449 890.6,-449 896.6,-449 902.6,-455 902.6,-461 902.6,-461 902.6,-473 902.6,-473 902.6,-479 896.6,-485 890.6,-485"/>
+<text xml:space="preserve" text-anchor="middle" x="810.53" y="-470.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ingestor service</text>
+<text xml:space="preserve" text-anchor="middle" x="810.53" y="-457.1" font-family="Helvetica,sans-Serif" font-size="11.00">change stream → status projection</text>
+</g>
+<!-- ml&#45;&gt;ing -->
+<g id="edge14" class="edge">
+<title>ml-&gt;ing</title>
+<path fill="none" stroke="#444444" d="M724.65,-194.79C740.71,-218.81 768.72,-263.89 783.53,-306.4 798.94,-350.64 805.73,-404.94 808.59,-437.44"/>
+<polygon fill="#444444" stroke="#444444" points="805.09,-437.57 809.38,-447.25 812.06,-437 805.09,-437.57"/>
+<text xml:space="preserve" text-anchor="middle" x="829.12" y="-335.2" font-family="Helvetica,sans-Serif" font-size="9.00">change stream</text>
+</g>
+<!-- ing&#45;&gt;coord -->
+<g id="edge15" class="edge">
+<title>ing-&gt;coord</title>
+<path fill="none" stroke="#444444" d="M766.7,-448.59C718.56,-429.47 639.98,-398.26 578.93,-374.01"/>
+<polygon fill="#444444" stroke="#444444" points="580.51,-370.87 569.92,-370.44 577.92,-377.38 580.51,-370.87"/>
+<text xml:space="preserve" text-anchor="middle" x="727.11" y="-406.5" font-family="Helvetica,sans-Serif" font-size="9.00">UPDATE deliveries</text>
+</g>
+<!-- note -->
+<g id="node14" class="node">
+<title>note</title>
+<polygon fill="#fffde7" stroke="#555555" points="1031.86,-591.6 675.2,-591.6 675.2,-544 1037.86,-544 1037.86,-585.6 1031.86,-591.6"/>
+<polyline fill="none" stroke="#555555" points="1031.86,-591.6 1031.86,-585.6"/>
+<polyline fill="none" stroke="#555555" points="1037.86,-585.6 1031.86,-585.6"/>
+<text xml:space="preserve" text-anchor="middle" x="856.53" y="-577.7" font-family="Helvetica,sans-Serif" font-size="11.00">Fragmentation, not backup: each worker stores a DIFFERENT city.</text>
+<text xml:space="preserve" text-anchor="middle" x="856.53" y="-564.5" font-family="Helvetica,sans-Serif" font-size="11.00">Only small reference tables are replicated to all workers.</text>
+<text xml:space="preserve" text-anchor="middle" x="856.53" y="-551.3" font-family="Helvetica,sans-Serif" font-size="11.00">MongoDB is replicated (replica set) for availability and change streams.</text>
+</g>
+</g>
+</svg>

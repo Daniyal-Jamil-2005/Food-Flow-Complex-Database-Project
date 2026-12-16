@@ -1,0 +1,24 @@
+{
+  "requestedRatePerSecond": 50,
+  "requestedDurationSeconds": 10,
+  "attempted": 500,
+  "succeeded": 412,
+  "failed": 88,
+  "actualThroughputPerSecond": 49.98466570425525,
+  "medianLatencyMs": 19.857400000000325,
+  "p95LatencyMs": 28.59979999999996,
+  "maxLatencyMs": 205.0402,
+  "elapsedSeconds": 10.0030678,
+  "errors": [
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to read/write dependencies among transactions\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to read/write dependencies among transactions\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to read/write dependencies among transactions\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to read/write dependencies among transactions\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}",
+    "{\"error\":\"could not serialize access due to concurrent update\",\"code\":\"40001\"}"
+  ]
+}

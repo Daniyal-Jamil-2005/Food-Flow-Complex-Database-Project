@@ -1,0 +1,17 @@
+BEGIN
+ first_count 
+-------------
+           2
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ second_count 
+--------------
+            2
+(1 row)
+
+COMMIT

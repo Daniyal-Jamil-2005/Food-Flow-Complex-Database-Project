@@ -1,0 +1,98 @@
+Timing is on.
+DROP TABLE
+Time: 4.682 ms
+DROP TABLE
+Time: 0.364 ms
+DROP TABLE
+Time: 0.265 ms
+SELECT 2880
+Time: 139.189 ms
+SELECT 1500
+Time: 16.430 ms
+       strategy        | joined_rows |    sales    
+-----------------------+-------------+-------------
+ ship whole local join |        2880 | 23454850.00
+(1 row)
+
+Time: 8.256 ms
+SELECT 6
+Time: 28.198 ms
+      strategy      | joined_rows |    sales    
+--------------------+-------------+-------------
+ semijoin reduction |        2880 | 23454850.00
+(1 row)
+
+Time: 99.036 ms
+                strategy                | joined_rows |    sales    
+----------------------------------------+-------------+-------------
+ fragment and replicate reference table |        2880 | 23454850.00
+(1 row)
+
+Time: 41.684 ms
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Custom Scan (Citus Adaptive)  (cost=0.00..0.00 rows=100000 width=74) (actual time=59.042..59.045 rows=6 loops=1)
+   Task Count: 5
+   Tuple data received from nodes: 246 bytes
+   Tasks Shown: One of 5
+   ->  Task
+         Tuple data received from node: 246 bytes
+         Node: host=w-lhr port=5432 dbname=ff_dist
+         ->  HashAggregate  (cost=1653.48..1672.23 rows=1500 width=65) (actual time=37.111..37.123 rows=6 loops=1)
+               Group Key: o.city_id, r.name
+               Batches: 1  Memory Usage: 73kB
+               Buffers: shared hit=684
+               ->  Hash Join  (cost=51.75..1625.20 rows=2828 width=30) (actual time=2.512..33.236 rows=2880 loops=1)
+                     Hash Cond: (o.restaurant_id = r.restaurant_id)
+                     Buffers: shared hit=684
+                     ->  Seq Scan on orders_102029 o  (cost=0.00..1566.00 rows=2828 width=15) (actual time=0.721..30.011 rows=2880 loops=1)
+                           Filter: ((created_at >= '2026-11-02 12:00:00+00'::timestamp with time zone) AND (created_at < '2026-11-03 12:00:00+00'::timestamp with time zone))
+                           Rows Removed by Filter: 57120
+                           Buffers: shared hit=666
+                     ->  Hash  (cost=33.00..33.00 rows=1500 width=31) (actual time=1.708..1.709 rows=1500 loops=1)
+                           Buckets: 2048  Batches: 1  Memory Usage: 113kB
+                           Buffers: shared hit=18
+                           ->  Seq Scan on restaurants_102009 r  (cost=0.00..33.00 rows=1500 width=31) (actual time=0.017..0.666 rows=1500 loops=1)
+                                 Buffers: shared hit=18
+             Planning:
+               Buffers: shared hit=23
+             Planning Time: 7.876 ms
+             Execution Time: 37.301 ms
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=23
+ Planning Time: 1.083 ms
+ Execution Time: 59.090 ms
+(32 rows)
+
+Time: 65.982 ms
+SET
+Time: 1.667 ms
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..0.00 rows=20 width=18) (actual time=2277.168..2277.172 rows=20 loops=1)
+   Buffers: shared hit=4
+   ->  Custom Scan (Citus Adaptive)  (cost=0.00..0.00 rows=100000 width=18) (actual time=2277.159..2277.160 rows=20 loops=1)
+         Task Count: 16
+         Tuple data received from nodes: 5760 bytes
+         Tasks Shown: None, not supported for re-partition queries
+         ->  MapMergeJob
+               Map Task Count: 5
+               Merge Task Count: 16
+         ->  MapMergeJob
+               Map Task Count: 5
+               Merge Task Count: 16
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=33
+ Planning Time: 8.623 ms
+ Execution Time: 2277.522 ms
+(17 rows)
+
+Time: 2447.984 ms (00:02.448)
+ orders_total_size | restaurants_total_size | rows_in_one_day_window 
+-------------------+------------------------+------------------------
+ 16 kB             | 24 kB                  |                   2880
+(1 row)
+
+Time: 110.495 ms

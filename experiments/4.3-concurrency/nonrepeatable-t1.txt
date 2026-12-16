@@ -1,0 +1,17 @@
+BEGIN
+ first_read 
+------------
+          0
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ second_read 
+-------------
+           7
+(1 row)
+
+COMMIT

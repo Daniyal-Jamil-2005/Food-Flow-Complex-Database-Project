@@ -1,0 +1,16 @@
+q1_join.baseline: median=2.245 ms, p95=3.720 ms
+q2_aggregation.baseline: median=132.534 ms, p95=236.579 ms
+q3_correlated.baseline: median=445.641 ms, p95=616.663 ms
+q4_top_n.baseline: median=124.727 ms, p95=196.986 ms
+q5_range.baseline: median=20.126 ms, p95=31.963 ms
+q2_aggregation.non_index_materialized_view: median=0.906 ms, p95=2.190 ms
+q1_join.non_index_rewrite: median=2.523 ms, p95=4.985 ms
+q3_correlated.non_index_rewrite: median=499.122 ms, p95=886.496 ms
+q4_top_n.non_index_rewrite: median=201.187 ms, p95=360.654 ms
+q5_range.non_index_rewrite: median=20.116 ms, p95=29.206 ms
+q1_join.btree_indexes: median=2.462 ms, p95=4.469 ms
+q2_aggregation.btree_indexes: median=139.395 ms, p95=216.413 ms
+q3_correlated.btree_indexes: median=492.516 ms, p95=814.097 ms
+q4_top_n.btree_indexes: median=232.127 ms, p95=608.658 ms
+q5_range.btree_indexes: median=0.249 ms, p95=0.777 ms
+Benchmarks completed in 352.3 seconds

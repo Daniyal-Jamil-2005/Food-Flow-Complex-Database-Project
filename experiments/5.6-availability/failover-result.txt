@@ -1,0 +1,3 @@
+Primary before failover: mongo-isb:27019
+Primary after failover: mongo-lhr:27017
+Election/replacement time: 2 seconds

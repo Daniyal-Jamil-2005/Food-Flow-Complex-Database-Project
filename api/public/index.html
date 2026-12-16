@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodFlow · End-to-end scenario</title>
+  <link rel="stylesheet" href="/styles.css?v=20261210-1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <div><strong>FoodFlow</strong><span>Advanced Databases</span></div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">Project</span>
+        <button class="nav-item active" data-view="scenario" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+          Scenario
+        </button>
+        <button class="nav-item" data-view="architecture">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>
+          Architecture &amp; what-if
+        </button>
+      </div>
+      <div class="sidebar-foot">
+        <span class="nav-label">Environment</span>
+        <div class="environment-item"><span class="status-dot success"></span>Local Docker cluster</div>
+        <div class="environment-meta">Citus · PostgreSQL · MongoDB</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">Project / <span id="current-view-label">Scenario</span></div>
+        <div class="api-status" id="api-status"><span class="status-dot warning"></span><span>Checking API</span></div>
+      </header>
+
+      <main class="main-content">
+        <section id="view-scenario" class="view active" aria-labelledby="scenario-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Part 7.1 · Integration</p>
+              <h1 id="scenario-title">End-to-end scenario</h1>
+              <p>Run a real order through Citus and MongoDB, then verify each result.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button secondary" id="export-button" type="button">Export JSON</button>
+              <button class="button secondary" id="clear-button" type="button">Clear results</button>
+              <button class="button primary" id="run-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+                Run complete scenario
+              </button>
+            </div>
+          </div>
+
+          <section class="panel scenario-config" aria-labelledby="config-title">
+            <div class="panel-heading">
+              <div><h2 id="config-title">Scenario configuration</h2><p>Defaults produce a Lahore order with a national voucher.</p></div>
+              <span class="tag">Live API</span>
+            </div>
+            <div class="form-grid">
+              <label>City
+                <select id="city-select">
+                  <option value="1">Lahore</option>
+                  <option value="2">Karachi</option>
+                  <option value="3">Islamabad</option>
+                </select>
+              </label>
+              <label>Customer ID
+                <input id="customer-input" type="number" value="1" min="1" required>
+              </label>
+              <label>Restaurant ID
+                <input id="restaurant-input" type="number" value="1" min="1" required>
+              </label>
+              <label class="menu-field">Menu item
+                <select id="item-select" aria-label="Menu item"></select>
+              </label>
+              <label>Voucher ID
+                <input id="voucher-input" type="number" value="3" min="1" max="100">
+              </label>
+            </div>
+          </section>
+
+          <div class="status-banner hidden" id="scenario-status" role="status" aria-live="polite"></div>
+          <div class="execution-summary hidden" id="execution-summary" aria-label="Execution summary">
+            <span><strong id="summary-duration">0 ms</strong> total execution</span>
+            <span><strong id="summary-complete">0</strong> successful steps</span>
+            <span><strong id="summary-failed">0</strong> failed steps</span>
+          </div>
+
+          <section class="metrics" id="metrics" aria-label="Scenario summary">
+            <article class="metric-card" id="card-order" data-state="pending"><span class="metric-label">Order</span><strong id="metric-order">—</strong><span class="metric-note" id="metric-order-note">Not run</span></article>
+            <article class="metric-card" id="card-payment" data-state="pending"><span class="metric-label">Payment</span><strong id="metric-payment">—</strong><span class="metric-note" id="metric-payment-note">Not run</span></article>
+            <article class="metric-card" id="card-delivery" data-state="pending"><span class="metric-label">Delivery status</span><strong id="metric-delivery">—</strong><span class="metric-note" id="metric-delivery-note">Not run</span></article>
+            <article class="metric-card" id="card-duplicate" data-state="pending"><span class="metric-label">Duplicate event</span><strong id="metric-duplicate">—</strong><span class="metric-note" id="metric-duplicate-note">Not run</span></article>
+          </section>
+
+          <div class="content-grid">
+            <section class="panel" aria-labelledby="timeline-title">
+              <div class="panel-heading">
+                <div><h2 id="timeline-title">Execution timeline</h2><p>Database, status, duration, and timestamp for every operation.</p></div>
+                <select id="history-select" class="history-select" aria-label="Execution history"><option value="">Current run</option></select>
+              </div>
+              <ol class="timeline" id="steps"></ol>
+            </section>
+
+            <section class="panel" aria-labelledby="report-title">
+              <div class="panel-heading">
+                <div><h2 id="report-title">Sales report</h2><p>Top restaurants across all three cities.</p></div>
+                <span class="tag neutral">Citus aggregate</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>City</th><th>Restaurant</th><th class="numeric">Orders</th><th class="numeric">Sales</th></tr></thead>
+                  <tbody id="sales-body"><tr><td colspan="4" class="empty-state">Run the scenario to load the report.</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-architecture" class="view" aria-labelledby="architecture-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">Parts 1.5 &amp; 7.2</p><h1 id="architecture-title">Architecture and what-if results</h1><p>Data ownership, distribution, and measured design limits.</p></div>
+          </div>
+          <div id="architecture-content"></div>
+          <div id="whatif-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/app.js?v=20261210-1" defer></script>
+</body>
+</html>

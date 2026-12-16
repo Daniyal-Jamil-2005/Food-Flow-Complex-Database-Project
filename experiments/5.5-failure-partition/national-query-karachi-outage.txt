@@ -1,0 +1,1 @@
+ERROR:  connection to the remote node postgres@w-khi:5432 failed with the following error: could not translate host name "w-khi" to address: Name or service not known

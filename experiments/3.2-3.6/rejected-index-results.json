@@ -1,0 +1,17 @@
+{
+  "rows_per_insert_batch": 2000,
+  "baseline_failed_insert_median_ms": 644.7560499982501,
+  "full_index_failed_insert_median_ms": 571.2804500017228,
+  "partial_index_failed_insert_median_ms": 587.5584499990509,
+  "baseline_paid_insert_median_ms": 556.4616000010574,
+  "full_index_paid_insert_median_ms": 575.6679500009341,
+  "partial_index_paid_insert_median_ms": 670.5933999983245,
+  "baseline_read_median_ms": 22.455,
+  "full_index_read_median_ms": 2.052,
+  "partial_index_read_median_ms": 5.435,
+  "full_index_bytes": 1425408,
+  "partial_index_bytes": 253952,
+  "partial_size_percent_of_full": 17.816091954022987,
+  "workload_read_write_ratio": "50 payment writes/s versus approximately 50 order-status reads/s",
+  "decision": "Limit the index to status='failed'. The full index has a large measured read benefit, so rejecting it outright would contradict the evidence. The partial index targets failed-payment lookups while reducing storage and avoiding maintenance on paid-payment inserts."
+}

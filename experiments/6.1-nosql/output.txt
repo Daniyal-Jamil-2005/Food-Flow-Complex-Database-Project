@@ -1,0 +1,152 @@
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> | | | | | | | | | | | | 
+rs0 [primary] ff_events> { acknowledged: true, deletedCount: 0 }
+rs0 [primary] ff_events> { acknowledged: true, insertedId: 'nosql-crud-demonstration' }
+rs0 [primary] ff_events> CREATE tracking event
+
+rs0 [primary] ff_events> {
+  _id: 'nosql-crud-demonstration',
+  deliveryId: 1,
+  cityId: 1,
+  riderId: 1,
+  type: 'location',
+  eventTs: ISODate('2026-12-07T04:08:32.459Z'),
+  receivedTs: ISODate('2026-12-07T04:08:32.460Z'),
+  seq: 1000000,
+  isLate: false,
+  isOutOfOrder: false,
+  payload: {
+    lat: 31.5,
+    lng: 74.3,
+    battery: 80
+  }
+}
+
+rs0 [primary] ff_events> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+rs0 [primary] ff_events> READ/UPDATE tracking event
+
+rs0 [primary] ff_events> {
+  _id: 'nosql-crud-demonstration',
+  payload: {
+    battery: 75
+  }
+}
+
+rs0 [primary] ff_events> { acknowledged: true, deletedCount: 1 }
+rs0 [primary] ff_events> DELETE tracking event; remaining=0
+
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> { acknowledged: true, deletedCount: 0 }
+rs0 [primary] ff_events> | | | | | | | | | | | { acknowledged: true, insertedId: 'nosql-review-crud-demonstration' }
+rs0 [primary] ff_events> {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+rs0 [primary] ff_events> {
+  _id: 'nosql-review-crud-demonstration',
+  orderId: 1,
+  cityId: 1,
+  customerId: 1,
+  restaurantId: 1,
+  restaurantName: 'Lahore Restaurant 1',
+  city: 'Lahore',
+  rating: 5,
+  comment: 'CRUD demonstration',
+  createdAt: ISODate('2026-12-07T04:08:34.932Z')
+}
+
+rs0 [primary] ff_events> { acknowledged: true, deletedCount: 1 }
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> QUERY 1: latest event per delivery
+
+rs0 [primary] ff_events> | | | | [
+  {
+    _id: 5,
+    latestEvent: {
+      _id: 'event-25',
+      deliveryId: 5,
+      cityId: 1,
+      riderId: 6,
+      type: 'location',
+      eventTs: ISODate('2026-11-01T12:45:30.000Z'),
+      receivedTs: ISODate('2026-11-01T12:46:30.000Z'),
+      seq: 5,
+      isLate: false,
+      isOutOfOrder: false,
+      payload: {
+        lat: 28.191297,
+        lng: 72.73717,
+        battery: 84,
+        note: 'GPS heartbeat'
+      }
+    }
+  }
+]
+
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> QUERY 2: late-event share per city
+
+rs0 [primary] ff_events> | | | | | | | | | | | | [
+  {
+    _id: 1,
+    events: 280000,
+    lateEvents: 28000,
+    latePercent: 10
+  },
+  {
+    _id: 2,
+    events: 210000,
+    lateEvents: 21000,
+    latePercent: 10
+  },
+  {
+    _id: 3,
+    events: 110000,
+    lateEvents: 11000,
+    latePercent: 10
+  }
+]
+
+rs0 [primary] ff_events> 
+rs0 [primary] ff_events> QUERY 3: average restaurant rating
+
+rs0 [primary] ff_events> | | | | [
+  {
+    _id: 603,
+    averageRating: 2.905089408528198,
+    reviews: 1454
+  },
+  {
+    _id: 601,
+    averageRating: 2.9831223628691985,
+    reviews: 1422
+  },
+  {
+    _id: 604,
+    averageRating: 2.9647639182522902,
+    reviews: 1419
+  },
+  {
+    _id: 605,
+    averageRating: 2.9858856739590687,
+    reviews: 1417
+  },
+  {
+    _id: 1,
+    averageRating: 2.9858856739590687,
+    reviews: 1417
+  }
+]
+
+rs0 [primary] ff_events> 

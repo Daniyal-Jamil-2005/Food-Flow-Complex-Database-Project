@@ -1,0 +1,14 @@
+BEGIN
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+ERROR:  terminating connection due to administrator command
+CONTEXT:  while executing command on w-lhr:5432
+ pg_sleep 
+----------
+ 
+(1 row)
+
+WARNING:  could not issue cancel request
+DETAIL:  Client error: PQcancel() -- connect() failed: error 113
+

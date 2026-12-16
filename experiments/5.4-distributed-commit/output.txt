@@ -1,0 +1,20 @@
+ERROR:  terminating connection due to administrator command
+CONTEXT:  while executing command on w-lhr:5432
+BEGIN
+UPDATE 1
+UPDATE 1
+INSERT 0 1
+ pg_sleep 
+----------
+ 
+(1 row)
+
+WARNING:  could not issue cancel request
+DETAIL:  Client error: PQcancel() -- connect() failed: error 113
+
+Voucher count before=300 after=300; failed redemption rows=0
+ gid | prepared | owner | database 
+-----+----------+-------+----------
+(0 rows)
+
+PASS: failure at the commit boundary rolled back both sites

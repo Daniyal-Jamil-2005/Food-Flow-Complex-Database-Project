@@ -1,0 +1,31 @@
+{
+  "load": {
+    "attempted": 4500,
+    "succeeded": 4500,
+    "throughput": 45.15,
+    "medianMs": 799.79,
+    "p95Ms": 3355.998
+  },
+  "siteFailure": {
+    "attempted": 750,
+    "succeeded": 750,
+    "throughput": 49.945,
+    "nationalReportStatus": 500
+  },
+  "isolation": {
+    "readCommittedSucceeded": 500,
+    "readCommittedAttempted": 500,
+    "serializableSucceeded": 412,
+    "serializableAttempted": 500,
+    "serializableAborts": 88,
+    "serializableAbortPercent": 17.6
+  },
+  "failoverSeconds": 4,
+  "recoverySeconds": 6,
+  "budget": {
+    "baseline": 225.60,
+    "ceiling": 157.92,
+    "revised": 141.60,
+    "savingPercent": 37.20
+  }
+}

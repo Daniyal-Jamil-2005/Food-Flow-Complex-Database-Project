@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>error: connection to the remote node postgres@w-isb:5432 failed with the following error: could not translate host name &quot;w-isb&quot; to address: Name or service not known<br> &nbsp; &nbsp;at /app/node_modules/pg-pool/index.js:45:11<br> &nbsp; &nbsp;at process.processTicksAndRejections (node:internal/process/task_queues:104:5)<br> &nbsp; &nbsp;at async file:///app/server.js:199:18</pre>
+</body>
+</html>

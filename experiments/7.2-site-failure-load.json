@@ -1,0 +1,13 @@
+{
+  "requestedRatePerSecond": 50,
+  "requestedDurationSeconds": 15,
+  "attempted": 750,
+  "succeeded": 750,
+  "failed": 0,
+  "actualThroughputPerSecond": 49.9453168703713,
+  "medianLatencyMs": 120.4423999999999,
+  "p95LatencyMs": 499.66280000000006,
+  "maxLatencyMs": 1539.4849999999997,
+  "elapsedSeconds": 15.016422900000002,
+  "errors": []
+}

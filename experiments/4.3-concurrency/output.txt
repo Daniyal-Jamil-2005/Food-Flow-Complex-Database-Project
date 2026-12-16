@@ -1,0 +1,111 @@
+DROP TABLE
+CREATE TABLE
+INSERT 0 3
+=== Lost update at READ COMMITTED ===
+BEGIN
+ value 
+-------
+     0
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+UPDATE 1
+COMMIT
+BEGIN
+ value 
+-------
+     0
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+UPDATE 1
+COMMIT
+ lost_update_final_value 
+-------------------------
+                       1
+(1 row)
+
+=== Atomic update prevention ===
+UPDATE 1
+ atomic_update_final_value 
+---------------------------
+                         2
+(1 row)
+
+=== Dirty read is not visible ===
+UPDATE 1
+BEGIN
+ value_seen_by_second_session 
+------------------------------
+                            0
+(1 row)
+
+COMMIT
+=== Non-repeatable read at READ COMMITTED ===
+UPDATE 1
+UPDATE 1
+BEGIN
+ first_read 
+------------
+          0
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ second_read 
+-------------
+           7
+(1 row)
+
+COMMIT
+=== Phantom at READ COMMITTED ===
+DELETE 1
+INSERT 0 1
+BEGIN
+ first_count 
+-------------
+           2
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ second_count 
+--------------
+            3
+(1 row)
+
+COMMIT
+=== Phantom prevented at REPEATABLE READ ===
+DELETE 1
+INSERT 0 1
+BEGIN
+ first_count 
+-------------
+           2
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ second_count 
+--------------
+            2
+(1 row)
+
+COMMIT
